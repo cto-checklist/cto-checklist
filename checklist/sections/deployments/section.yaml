@@ -1,0 +1,16 @@
+slug: deployments
+title: Deployments
+prefix: DEPLOY
+summary: How a merged change reaches production, who hears about it, and what stops a broken version from taking traffic.
+goal: >
+  Deploying is boring. The pipeline rarely fails, takes minutes, and tells the
+  whole team what happened every time. A new version proves it is healthy
+  before a single customer reaches it. Months later you can still say exactly
+  which commit was running in production on a given day.
+default_scope: project
+legacy_id: 10-deployments
+before_you_start:
+  - Have the `gh` CLI logged in with read access to the repository, or the equivalent for your forge.
+  - Find out which platform runs production and which workflow, or person, ships to it.
+  - Get access to a staging environment you may deploy to. Never test a broken deploy on production.
+origin: rodric

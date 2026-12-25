@@ -1,0 +1,16 @@
+slug: health-endpoints
+title: Health Endpoints
+prefix: HEALTH
+summary: Two endpoints that tell machines and people whether the app is alive and whether everything it depends on is reachable.
+goal: >
+  A load balancer, an orchestrator or an engineer at 2am can ask the app one
+  question and get the truth. A fast, public endpoint says "the process is
+  up". A protected one says "and here is every dependency I can or cannot
+  reach". Neither one lies, and neither one takes the app down when a
+  dependency is slow.
+default_scope: project
+legacy_id: 07-health-endpoints
+before_you_start:
+  - Know how to start the app locally, or have a staging URL you are allowed to probe.
+  - List the outside services the app talks to (database, cache, queue, third-party APIs).
+origin: rodric

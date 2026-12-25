@@ -1,0 +1,16 @@
+slug: testing-code-metrics
+title: Testing and Code Metrics
+prefix: TEST
+summary: Whether the tests would catch the next mistake, and whether anyone knows which code is dangerous to change.
+goal: >
+  Every change is checked by tests that run on their own. Coverage is
+  measured, heads toward 100%, and cannot drop without someone noticing. A bug
+  that was fixed once stays fixed. The paths that make money are tested from
+  the browser to the database. The riskiest functions are known by name.
+default_scope: project
+legacy_id: 08-testing-code-metrics
+before_you_start:
+  - Have the repo cloned with full Git history and dependencies installed.
+  - Start the services the tests need, such as a local database.
+  - Ask which user journeys bring in the money.
+origin: rodric

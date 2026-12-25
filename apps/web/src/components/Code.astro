@@ -1,0 +1,5 @@
+---
+interface Props { code: string; }
+const { code } = Astro.props;
+---
+<div class="codeblock"><pre><code>{code}</code></pre><button class="copy" type="button" data-copy="prev">Copy</button></div>

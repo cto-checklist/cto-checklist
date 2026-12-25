@@ -1,0 +1,16 @@
+slug: access-control
+title: Access Control
+prefix: ACCESS
+summary: Who can reach production data and logs, who agreed to it, and whether their accounts and laptops are fit for it.
+goal: >
+  You can name every person who can read the production database or its logs,
+  and the list is short. Staging is open to more people and dev to more
+  still. The few with production access meet a stricter security standard than
+  everyone else, and what they look at leaves a trail.
+default_scope: [org, project]
+legacy_id: 11-access-control
+before_you_start:
+  - Have read access to IAM in the production, staging and dev cloud accounts, or someone who can run the commands for you.
+  - Know where production logs live, including any third-party log or error tool.
+  - Know who approves production access.
+origin: rodric

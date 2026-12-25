@@ -1,0 +1,16 @@
+slug: feature-flags
+title: Feature Flags and Rollouts
+prefix: FF
+summary: Code can be deployed without being released, released to a few users first, and switched off in seconds.
+goal: >
+  Shipping code and showing it to users are two separate decisions. A risky
+  feature goes to a few users first. When it misbehaves, the person on call
+  turns it off in seconds without a deploy. Old flags get removed, and the app
+  still works when the flag service does not.
+default_scope: project
+legacy_id: 33-feature-flags
+before_you_start:
+  - Know which flag tool is used, if any (GrowthBook, LaunchDarkly, Unleash, PostHog, Flagsmith, a database table, env vars).
+  - Get read access to its dashboard or an export of the flag list.
+  - Know how large the team is and how often it deploys. Small projects need less.
+origin: expanded

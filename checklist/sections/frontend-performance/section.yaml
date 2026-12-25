@@ -1,0 +1,16 @@
+slug: frontend-performance
+title: Front-End Performance
+prefix: FEP
+summary: Whether pages load fast for real people, and whether you find out when a change makes them slower.
+goal: >
+  Key pages show their content quickly and do not jump around while loading.
+  A lab test runs on every change and stops a regression before it ships. Real
+  visitors' load times are recorded, so you argue from numbers and not from
+  how the site feels on a developer's laptop.
+default_scope: project
+legacy_id: 22-frontend-performance
+before_you_start:
+  - Ask marketing which pages matter for SEO and paid traffic.
+  - Get the production URL, or a staging URL that runs a production build.
+  - Get a free PageSpeed Insights API key. Requests without a key are often refused for quota.
+origin: rodric

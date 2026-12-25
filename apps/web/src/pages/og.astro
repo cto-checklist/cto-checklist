@@ -1,0 +1,21 @@
+---
+import "@fontsource-variable/fraunces";
+import "../styles/site.css";
+import { counts } from "../lib/catalog";
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Share image</title></head>
+  <body style="margin:0">
+    <div style="width:1200px;height:630px;padding:70px 80px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper)">
+      <div class="logo" style="font-size:30px">
+        <svg width="44" height="44" viewBox="0 0 32 32"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0c4a2c"></rect><path d="M9 16.5l4.6 4.6L23 11.6" fill="none" stroke="#faf8f4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        The Ultimate CTO Checklist
+      </div>
+      <h1 style="font-size:96px;max-width:980px">An engineering audit your <mark>coding agent</mark> can run.</h1>
+      <div style="display:flex;justify-content:space-between;align-items:end;font-size:28px;color:var(--ink-2)">
+        <span>{counts.items} checks · {counts.sections} areas · free and open</span>
+        <span class="stamp C" style="width:120px;height:120px;font-size:70px">C</span>
+      </div>
+    </div>
+  </body>
+</html>

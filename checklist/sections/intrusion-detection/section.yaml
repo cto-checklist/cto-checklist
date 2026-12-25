@@ -1,0 +1,17 @@
+slug: intrusion-detection
+title: Intrusion Detection
+prefix: IDS
+summary: Whether you would notice someone breaking in or carrying your data out, on a budget you can afford.
+goal: >
+  Something is watching for attacks, sized to the company and not to a bank.
+  If one address downloads gigabytes, or one query returns the whole customer
+  table, the right people hear about it within minutes. The message tells them
+  what happened and what to do first.
+default_scope: org
+legacy_id: 25-intrusion-detection
+before_you_start:
+  - Find out which CDN, cloud provider and database the company uses.
+  - Get read-only access to the cloud console, the CDN and the alerting tool.
+  - Agree on a staging environment and a time window for test alerts.
+  - Know which data would hurt most if it leaked, and which tables hold it.
+origin: rodric

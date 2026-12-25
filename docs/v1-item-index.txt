@@ -1,0 +1,341 @@
+# 01-git-repo-setup
+GIT-001 | Clone and run immediately
+GIT-002 | Sandbox env vars ready
+GIT-003 | Graceful failure with clear warnings
+GIT-005 | Branch protections configured
+GIT-006 | Clean branch structure
+GIT-007 | Feature branches for all work
+GIT-008 | Feature branches deleted after merge
+GIT-009 | Stale branch audit
+GIT-010 | Linting configured
+GIT-011 | Testing configured
+GIT-012 | README.md present
+GIT-013 | AI agent context file
+GIT-014 | Docker Compose for services
+GIT-015 | No useless/outdated files
+GIT-016 | Test results gitignored
+GIT-017 | No credentials in repo
+GIT-018 | Sandbox keys rotation documented
+GIT-019 | No local engineer settings
+GIT-020 | Proper .gitignore configured
+
+# 02-dependencies
+DEP-001 | Dependencies secure and maintained
+DEP-002 | Dependency update system configured
+DEP-003 | No deprecated or unmaintained libraries
+DEP-004 | TypeScript over JavaScript
+DEP-005 | Linting rules follow best practices
+DEP-006 | pnpm over npm for Node projects
+DEP-007 | Turborepo for monorepos
+
+# 03-authentication-endpoints
+AUTH-001 | Auth system is simple, not convoluted
+AUTH-002 | Auth system is documented
+AUTH-003 | AI agents can verify auth implementation
+AUTH-004 | Comprehensive tests on auth system
+AUTH-005 | All endpoints documented
+AUTH-006 | Endpoints easily auditable
+AUTH-007 | Endpoints follow auth best practices
+AUTH-008 | Fail fast - no heavy work before auth validation
+AUTH-009 | Auth check is cheap
+AUTH-010 | Webhooks verify signatures
+
+# 04-environments
+ENV-001 | Production environment exists
+ENV-002 | Staging environment exists
+ENV-003 | Dev environment(s) exist
+ENV-004 | Staging runs in production mode
+ENV-005 | Dev environment has verbose logging
+ENV-006 | Staging env vars match production
+ENV-007 | Production has minimal logging and user-friendly errors
+ENV-008 | Dev and staging protected with Cloudflare Zero Trust
+ENV-009 | Webhooks bypass Zero Trust but verify signatures
+
+# 05-database-connections
+DB-001 | Connection pooling and optimization configured
+DB-002 | CI verifies migrations on ephemeral test DB
+DB-003 | AI-assisted migration review with human override
+DB-004 | Database users documented (including read-only user)
+DB-005 | App user cannot DROP DATABASE
+DB-006 | Soft delete pattern implemented
+DB-007 | Redis documented if storing critical data
+DB-008 | DB admin tools on-demand and Zero Trust protected
+DB-009 | Admin password restricted to critical people
+
+# 06-resilience
+RES-001 | Third-party service resilience
+
+# 07-health-endpoints
+HEALTH-001 | Basic health endpoint exists
+HEALTH-002 | Deep health endpoint with dependency checks
+
+# 08-testing-code-metrics
+TEST-001 | Automated tests with coverage tracking and CI threshold
+TEST-002 | Bug fix commits include regression tests
+TEST-003 | New feature commits include tests
+TEST-004 | End-to-end tests for business-critical paths
+TEST-005 | CRAP score calculated with project baseline
+TEST-006 | Agent skills for test automation
+
+# 09-development-workflow
+FLOW-001 | Feature branch workflow enforced
+FLOW-002 | PRs reviewed by AI agent + human
+FLOW-003 | PRs tested on dev environment before merge
+FLOW-004 | Commit messages follow project conventions
+FLOW-005 | Merge strategy preserves history
+FLOW-006 | Branch flow documented
+
+# 10-deployments
+DEPLOY-001 | Clear, stable deployment workflow
+DEPLOY-002 | Deployment failures tracked and team notified
+DEPLOY-003 | Build performance optimized
+DEPLOY-004 | Production deployments tagged
+
+# 11-access-control
+ACCESS-001 | Tiered access model documented and approved
+ACCESS-002 | Production access is minimal
+ACCESS-003 | Production access holders meet security requirements
+
+# 12-monitoring
+MON-001 | Infrastructure metrics collection
+MON-002 | Database performance monitoring
+MON-003 | HTTP request logging and analysis
+MON-004 | HTTP error alerting
+MON-005 | Log retention policy
+MON-006 | Status pages and downtime alerts
+
+# 13-infrastructure-security
+SEC-001 | All environments behind Cloudflare
+SEC-002 | No direct IP exposure
+SEC-003 | Cloudflare respects cache-control headers
+SEC-004 | Response header hygiene
+SEC-005 | HTTPS-only headers (HSTS)
+SEC-006 | Subresource Integrity (SRI) and GTM controls
+SEC-007 | SSL transparency reports
+
+# 14-documentation
+DOC-001 | Feature documentation exists (human + AI readable)
+DOC-002 | Complex systems documented
+DOC-003 | Documentation is current
+
+# 15-admin-features
+ADM-001 | Admin feature parity
+ADM-002 | Admin access auditing
+ADM-003 | Track login IPs and login frequency
+ADM-004 | Audit trail for admin requests
+ADM-005 | Easy to disable admin users immediately
+ADM-006 | Claude skill to audit admin access
+
+# 16-cto-workspace
+CTO-001 | AI-assisted project briefings
+
+# 17-performance-monitoring
+PERF-001 | Response time monitoring
+PERF-002 | Memory usage tracking over time
+PERF-003 | Memory leak detection alerting
+PERF-004 | Heap dump capability
+
+# 18-analytics
+ANA-001 | Server-side analytics and data ownership
+ANA-002 | Analytics data flows to data warehouse
+ANA-003 | GitHub data flows to warehouse
+ANA-004 | BI reporting layer
+ANA-005 | Engineering/git analytics visibility
+
+# 19-error-reporting
+ERR-001 | Error tracking tool installed and configured
+ERR-002 | PII handling configured
+ERR-003 | Stack traces configured
+ERR-004 | Source maps configured
+ERR-005 | Deployment integration with Sentry
+ERR-006 | AI periodically reviews Sentry errors
+ERR-007 | Auto-create PRs for fixes
+ERR-008 | Automated error triage
+
+# 20-domain-email-infrastructure
+DNS-001 | Domain inventory maintained
+DNS-002 | Domain expiry monitoring
+DNS-003 | Registrar account security
+DNS-004 | DNS provider consolidated and access audited
+DNS-005 | SSL certificate lifecycle managed
+DNS-006 | Unused domains and subdomains identified
+EMAIL-001 | MX records configured
+EMAIL-002 | SPF configured
+EMAIL-003 | DKIM configured
+EMAIL-004 | DMARC configured
+EMAIL-005 | Email deliverability testing
+EMAIL-006 | Transactional email control and logging
+EMAIL-007 | Marketing email logging
+EMAIL-008 | Email log retention
+
+# 21-caching
+CACHE-001 | Static assets cached by CDN
+CACHE-002 | Content hashes for cache invalidation
+
+# 22-frontend-performance
+FEP-001 | Automated Lighthouse reports
+FEP-002 | Core Web Vitals optimized
+FEP-003 | Preload critical fonts
+FEP-004 | Preload critical CSS
+
+# 23-client-side-security
+CSS-001 | Cookies use HttpOnly for sensitive data
+CSS-002 | Browser storage used appropriately
+CSS-003 | JWT handling practices documented and followed
+
+# 24-data-retention
+RET-001 | Critical data uses soft deletes
+RET-002 | Soft delete queries exclude deleted records by default
+RET-003 | Periodic review of old soft-deleted data
+RET-004 | Hard delete after review period
+RET-005 | Legal retention requirements respected
+
+# 25-intrusion-detection
+IDS-001 | Intrusion detection system evaluated/deployed
+IDS-002 | Network-level data transfer monitoring
+IDS-003 | Database query anomaly detection
+IDS-004 | Exfiltration alert routing configured
+
+# 26-high-availability-backups
+HA-001 | Production database HA configured
+HA-002 | Multi-region server deployment with failover
+HA-003 | Production database backup configured
+HA-004 | Off-site backup storage (outside primary provider)
+HA-005 | Point-in-time recovery enabled
+HA-006 | Backup window appropriate for RPO
+
+# 27-database-tooling
+DBT-001 | Tool to visualize database diagrams (ERD)
+DBT-002 | Ability to query/explore data from any table
+
+# 28-code-architecture
+ARCH-001 | SOLID Principles Audited Regularly
+ARCH-002 | Code Quality Measurement Tools
+ARCH-003 | Build Performance
+
+# 29-secrets-management
+SECRET-001   (v1: SEC-001) | Use Secret Manager or Equivalent
+SECRET-002   (v1: SEC-002) | Secrets Loaded into Process Environment
+SECRET-003   (v1: SEC-003) | Not Stored on File System
+SECRET-004   (v1: SEC-004) | No Secrets Committed to Git
+SECRET-005   (v1: SEC-005) | Different Secrets Per Environment
+SECRET-006   (v1: SEC-006) | Least Privilege Access to Secrets
+
+# 30-rate-limiting
+RATE-001 | Rate limiting configured
+RATE-002 | Graceful 429 handling
+RATE-003 | Rate limits documented
+
+# 31-api-design
+API-001 | API versioning strategy
+API-002 | API deprecation strategy
+API-003 | Server-side input validation
+API-004 | SQL injection prevention
+API-005 | XSS prevention
+API-006 | API gateway / proxy configuration
+
+# 32-content-security-policy
+CSP-001 | Full CSP headers configured
+CSP-002 | Report-only mode for testing
+CSP-003 | Block inline scripts where possible
+CSP-004 | Whitelist trusted sources
+
+# 33-feature-flags
+FF-001 | Feature flag system configured
+FF-002 | Kill switches for quick disable
+
+# 34-rollback-recovery
+RR-001 | Rollback procedure documented
+RR-002 | Rollback tested regularly
+RR-003 | Can rollback in < 2 minutes
+RR-004 | Database migration rollback plan
+RR-005 | Recovery from backups documented
+RR-006 | Recovery procedure tested
+RR-007 | Know RTO (Recovery Time Objective)
+RR-008 | Know RPO (Recovery Point Objective)
+
+# 35-incident-response
+IR-001 | On-call rotation defined
+IR-002 | Escalation paths documented
+IR-003 | Contact list for emergencies
+IR-004 | PagerDuty/Opsgenie or similar
+IR-005 | Common incidents have runbooks
+IR-006 | Blameless post-mortems after incidents
+IR-007 | Action items tracked to completion
+
+# 36-load-stress-testing
+LST-001 | Load testing tool configured
+LST-002 | Baseline performance metrics established
+LST-003 | Load testing before major releases
+LST-004 | Automated smoke load tests in CI
+LST-005 | Capacity limits documented
+LST-006 | Breaking points identified (stress testing)
+LST-007 | Graceful degradation under load
+LST-008 | Auto-scaling triggers tested
+
+# 37-gdpr-privacy-compliance
+GDPR-001 | Data deletion request mechanism
+GDPR-002 | Deletion request audit trail
+GDPR-003 | Deletion timelines defined
+GDPR-004 | Cross-service data deletion
+GDPR-005 | Data export / portability
+GDPR-006 | Consent enforced before tracking
+GDPR-007 | Consent stored and auditable
+GDPR-008 | Consent withdrawal mechanism
+GDPR-009 | Privacy policy current and complete
+GDPR-010 | Data processing records maintained
+GDPR-011 | Third-party processors documented
+
+# 38-cost-monitoring-budget-alerts
+COST-001 | Cloud provider budget alerts configured
+COST-002 | Anomaly detection and unexpected cost alerts
+COST-003 | Tool budgets defined
+COST-004 | Cost visibility and reporting
+COST-005 | Cost governance
+
+# 39-developer-onboarding
+DEV-001 | Onboarding checklist documented
+DEV-002 | Access requirements documented and pre-defined
+DEV-003 | Architecture overview documented
+DEV-004 | Key systems documented
+DEV-005 | Development workflow documented
+DEV-006 | Team contacts and ownership documented
+DEV-007 | Access provisioning automated
+DEV-008 | IDE/editor setup documented
+DEV-009 | Troubleshooting FAQ documented
+
+# 40-technical-debt-tracking
+DEBT-001 | Explicit tech debt list maintained
+DEBT-002 | Each debt item has required fields
+DEBT-003 | Regular debt review with stale item cleanup
+DEBT-004 | Allocate time for debt reduction
+DEBT-005 | Track debt paid down over time
+DEBT-006 | Code complexity trends
+DEBT-007 | Dependency age/health
+DEBT-008 | TODO/FIXME count in codebase
+
+# 41-accessibility
+A11Y-001 | WCAG 2.1 Level AA target documented
+A11Y-002 | Automated accessibility testing in CI
+A11Y-003 | Screen reader testing for critical paths
+A11Y-004 | Keyboard navigation works
+A11Y-005 | Accessibility audit before major releases
+A11Y-006 | Color contrast checks
+A11Y-007 | Alt text for images
+A11Y-008 | Form labels and ARIA attributes
+A11Y-009 | Accessibility standards documented
+A11Y-010 | Known accessibility issues tracked
+A11Y-011 | Remediation plan for gaps
+
+# 42-internationalization
+I18N-001 | i18n framework in place
+I18N-002 | String extraction automated
+I18N-003 | Translation workflow documented
+I18N-004 | Fallback language defined
+I18N-005 | No hardcoded strings in code
+I18N-006 | Date/time/currency formatting localized
+I18N-007 | RTL support if needed
+I18N-008 | Plural forms handled correctly
+I18N-009 | Test with different locales
+I18N-010 | Pseudo-localization for catching issues
+I18N-011 | Layout tested with long strings

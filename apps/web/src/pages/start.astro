@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import { counts } from "../lib/catalog";
+import { site } from "../lib/site";
+const p = site.pkg;
+---
+<Base title="Run an audit" description="Run The Ultimate CTO Checklist on your own code with Claude Code, the Claude Agent SDK, Codex, Gemini CLI, OpenCode or any MCP client.">
+  <div class="wrap page-head narrow" style="margin-inline:auto">
+    <p class="eyebrow">Get started</p>
+    <h1>Run an audit</h1>
+    <p class="lede">You need Node 22 or later and one coding agent you are signed in to. A first audit of one project takes about an hour of agent time. You can stop and resume.</p>
+  </div>
+  <div class="wrap narrow prose" style="margin-inline:auto;padding-bottom:80px">
+    <h2 id="cli">The command line</h2>
+    <p>Create a workspace. Keep it outside the code you are auditing.</p>
+    <Code code={`npx ${p} init my-audits --name "Your company" --stage growth\ncd my-audits && git init`} />
+    <p>Add a project. Point it at a local checkout or a GitHub repository.</p>
+    <Code code={`npx ${p} project add api --path ../api\n# or: npx ${p} project add api --repo your-org/api`} />
+    <p>See what will be checked, then run it.</p>
+    <Code code={`npx ${p} plan api\nnpx ${p} audit api\nnpx ${p} audit org        # the checks about the company itself`} />
+    <p>Open the report.</p>
+    <Code code={`npx ${p} report api --open`} />
+    <p>Start small if you like. This audits one area:</p>
+    <Code code={`npx ${p} audit api --sections secrets-management`} />
+
+    <h2 id="agents">Choose your agent</h2>
+    <p>By default the audit runs on the Claude Agent SDK, using your Claude Code login or an Anthropic API key. To use another agent, name it.</p>
+    <div class="scroll-x">
+      <table class="plain">
+        <thead><tr><th>Agent</th><th>Flag</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Agent SDK</td><td><code>--engine claude-sdk</code> (default)</td></tr>
+          <tr><td>Claude Code</td><td><code>--engine claude-code</code></td></tr>
+          <tr><td>Codex</td><td><code>--engine codex</code></td></tr>
+          <tr><td>Gemini CLI</td><td><code>--engine gemini</code></td></tr>
+          <tr><td>OpenCode</td><td><code>--engine opencode</code></td></tr>
+          <tr><td>Anything else</td><td><code>--engine-cmd "my-agent run {'{brief}'}"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Or skip the runner and hand the brief to any agent yourself:</p>
+    <Code code={`npx ${p} prompt api --section deployments | pbcopy`} />
+
+    <h2 id="mcp">The MCP server</h2>
+    <p>Add the server to an agent that speaks MCP. It can then browse the {counts.items} checks, ask for a brief and record results that are checked for format.</p>
+    <Code code={`{\n  "mcpServers": {\n    "cto-checklist": {\n      "command": "npx",\n      "args": ["-y", "${p}", "mcp"],\n      "env": { "CTO_WORKSPACE": "/path/to/my-audits" }\n    }\n  }\n}`} />
+    <p>In Claude Code:</p>
+    <Code code={`claude mcp add cto-checklist -e CTO_WORKSPACE=$PWD -- npx -y ${p} mcp`} />
+
+    <h2 id="skills">Skills</h2>
+    <p>Three skills teach an agent the whole workflow: <code>cto-audit</code> runs an audit, <code>cto-fix</code> works through the fix list and <code>cto-brief</code> writes a summary for people who do not read code.</p>
+    <Code code={`npx ${p} skills install                 # into .agents/skills\nnpx ${p} skills install --agent claude  # into .claude/skills\nnpx ${p} skills install --agent all --global`} />
+    <p>Then ask your agent to "run a CTO audit".</p>
+
+    <h2 id="one">One check, no install</h2>
+    <p>Open any check on this site and press "Copy as a prompt". Paste it into your agent inside your repo. That is the fastest way to try it.</p>
+    <p><a href="/checklist/?sev=critical"><strong>Start with the critical checks →</strong></a></p>
+
+    <h2 id="waive">When a check does not fit</h2>
+    <p>Record the decision. It stays visible in every report until its review date.</p>
+    <Code code={`npx ${p} waive HA-002 --by "Dana Okafor" --review 2027-06-01 \\\n  --reason "One region is enough until we sign the enterprise deal."`} />
+
+    <h2 id="safe">Is it safe to run?</h2>
+    <ul>
+      <li>The audit runs on your machine with your own agent and your own login.</li>
+      <li>The agent is told to change nothing. With the default engine, writes outside the results folder are refused and commands that deploy, delete or push are blocked.</li>
+      <li>After the run the tool compares your code with how it found it and tells you if anything changed.</li>
+      <li>Results never hold secret values. They are yours and stay in your repository unless you choose to push them to the cloud.</li>
+    </ul>
+    <p>Still, treat it like any agent with a shell. Run it with credentials that can read, not change, your production systems.</p>
+  </div>
+</Base>

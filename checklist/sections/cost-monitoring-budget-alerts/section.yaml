@@ -1,0 +1,17 @@
+slug: cost-monitoring-budget-alerts
+title: Cost Monitoring and Budget Alerts
+prefix: COST
+summary: Whether you would notice a runaway bill in hours, and whether every paid tool has a budget and an owner.
+goal: >
+  No invoice is a surprise. Every cloud account has a budget with early
+  warnings, unusual spending raises an alert within a day, and the services
+  that can run away have a hard limit. You can see last month's full tech
+  spend in one place, and each line has an owner who can explain it.
+default_scope: org
+legacy_id: 38-cost-monitoring-budget-alerts
+before_you_start:
+  - List the cloud providers and accounts in use, including old and personal ones.
+  - Get read access to billing. On most clouds this is a separate permission from normal console access.
+  - Ask finance for the software subscriptions on the last two or three card statements.
+  - List the services billed by usage, such as AI models, SMS, email, bandwidth and serverless.
+origin: expanded

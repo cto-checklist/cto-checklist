@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { catalog } from "../lib/catalog";
+const sev = catalog.severities;
+---
+<Base title="How scoring works" description="How The Ultimate CTO Checklist turns results into a score and a grade, and why one critical failure caps the grade.">
+  <div class="wrap page-head narrow" style="margin-inline:auto">
+    <p class="eyebrow">Scoring</p>
+    <h1>How scoring works</h1>
+    <p class="lede">The score is simple on purpose. You should be able to work it out by hand.</p>
+  </div>
+  <div class="wrap narrow prose" style="margin-inline:auto;padding-bottom:80px">
+    <h2>Weights</h2>
+    <div class="scroll-x">
+      <table class="plain">
+        <thead><tr><th>Severity</th><th>Weight</th><th>What it means</th></tr></thead>
+        <tbody>
+          {(["critical", "recommended", "optional"] as const).map((k) => (
+            <tr><td><strong>{sev[k]!.label}</strong></td><td>{sev[k]!.weight}</td><td>{sev[k]!.description}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h2>The score</h2>
+    <p>A pass earns the full weight. A partial earns half. A fail earns nothing. Add up what was earned, divide by what was possible and multiply by 100.</p>
+    <p>Blocked, waived and not-applicable checks are left out of both numbers. They are counted and shown, so they cannot hide.</p>
+    <h2>The grade</h2>
+    <div class="scroll-x">
+      <table class="plain">
+        <thead><tr><th>Grade</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>90 and above</td></tr>
+          <tr><td><strong>B</strong></td><td>80 to 89</td></tr>
+          <tr><td><strong>C</strong></td><td>70 to 79</td></tr>
+          <tr><td><strong>D</strong></td><td>60 to 69</td></tr>
+          <tr><td><strong>F</strong></td><td>Below 60</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>The cap</h2>
+    <p>One critical failure caps the grade at C. Three or more cap it at D.</p>
+    <p>The reason: a company with tidy code and no working backup is not a B. One open door matters more than many tidy rooms. The score still shows the real number, and the report says when the cap applied.</p>
+    <h2>Coverage</h2>
+    <p>Coverage is the share of planned checks that have a verdict. A high score on low coverage means little, so the report shows both. An audit is called <strong>ready</strong> when it has no critical failure, no critical check left unchecked and coverage of 90% or more.</p>
+    <h2>What the score is for</h2>
+    <p>Use it to compare a project with itself over time. Do not use it to compare two companies. They have different stages, traits and waivers.</p>
+  </div>
+</Base>

@@ -1,0 +1,16 @@
+slug: identity-offboarding
+title: Identity and Offboarding
+prefix: IAM
+summary: The company controls its own accounts, every login belongs to one person, and access ends the day someone leaves.
+goal: >
+  You can name everyone who can sign in to the systems that run the company,
+  and prove that people who left no longer can. No critical account depends on
+  one person's phone or inbox. When the normal way in is broken, there is a
+  tested way back.
+default_scope: org
+before_you_start:
+  - List the critical systems first. Include the code host, cloud accounts, DNS and registrar, email and identity provider, payments, password manager, CI and app stores.
+  - Have an owner of each critical system available. Many member and security settings are visible only to owners.
+  - Ask for the name and last day of the most recent person to leave, including contractors.
+  - Keep names and account details in the private audit result only.
+origin: added

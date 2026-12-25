@@ -1,0 +1,17 @@
+slug: load-stress-testing
+title: Load and Stress Testing
+prefix: LST
+summary: You know how much traffic the system can take, what breaks first, and what users see when it does.
+goal: >
+  The team knows what normal looks like and how far above normal the system
+  can go, because it measured both. The first thing to break is known in
+  advance. When demand goes past the limit, the app turns some work away and
+  keeps serving the rest. If scaling is automatic, someone has watched it work.
+default_scope: project
+legacy_id: 36-load-stress-testing
+before_you_start:
+  - Agree in writing which environment may be tested, when, and at what volume.
+  - Never load test production, a shared staging system or a third-party API without permission.
+  - Check that the test environment sends no real emails, payments or webhooks.
+  - Know current traffic, in requests per second, at a normal hour and at the busiest hour.
+origin: expanded

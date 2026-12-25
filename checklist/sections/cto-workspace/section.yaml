@@ -1,0 +1,15 @@
+slug: cto-workspace
+title: CTO Workspace
+prefix: CTO
+summary: One place where the CTO can ask what happened, see every system, and look up why a decision was made.
+goal: >
+  You can be away for a week, ask one question, and know what changed across
+  every project. The workspace knows which systems exist and who owns them,
+  and it remembers why things were decided. An agent does the gathering. You
+  spend your time on the judgment.
+default_scope: org
+legacy_id: 16-cto-workspace
+before_you_start:
+  - Ask the CTO where they work from day to day. It may be a repo, a notes vault or a chat with an agent.
+  - Have the `gh` CLI logged in with read access to every repository the CTO is responsible for.
+origin: rodric

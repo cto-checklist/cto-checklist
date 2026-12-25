@@ -1,0 +1,16 @@
+slug: payments-billing
+title: Payments and Billing
+prefix: PAY
+summary: Customers are charged once, for the right amount, get what they paid for, and your records agree with the payment provider's.
+goal: >
+  Money moves correctly even when networks fail and events arrive twice. Only
+  the payment provider can tell the app that something was paid. Your database
+  and the provider's records are compared every day, and a difference reaches a
+  person. Card numbers never touch your servers, and every refund has a name
+  and a reason next to it.
+default_scope: project
+before_you_start:
+  - Know which payment provider is used and which flows exist (one-off, subscriptions, refunds, payouts).
+  - Have a sandbox or test-mode account with its own keys and webhook secret. Never run these tests with live keys.
+  - Get read-only access to the provider's live dashboard, or someone who can share their screen.
+origin: added

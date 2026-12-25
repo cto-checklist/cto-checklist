@@ -1,0 +1,18 @@
+slug: developer-onboarding
+title: Developer Onboarding
+prefix: DEV
+summary: Whether a new developer can ship something useful on their first day without asking around for access and context.
+goal: >
+  A new developer opens one page, works down a checklist, and has every
+  account they need before lunch. The docs explain how the system fits
+  together, how the important parts work and how changes get shipped. They
+  merge a small, real change on day one, and whatever tripped them up is
+  fixed for the next person.
+default_scope: [org, project]
+legacy_id: 39-developer-onboarding
+before_you_start:
+  - Find the most recent hire or contractor and ask for 15 minutes. Their experience is the best evidence in this section.
+  - Collect the links to docs outside the repo (wiki, Notion, shared drive).
+  - Note the team size. Several items matter less for one or two people.
+  - Clone and run is covered by GIT-001 to GIT-003. Audit those first, or alongside this section.
+origin: expanded

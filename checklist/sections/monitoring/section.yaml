@@ -1,0 +1,17 @@
+slug: monitoring
+title: Monitoring
+prefix: MON
+summary: Metrics, logs and alerts that tell you something is wrong before a customer does.
+goal: >
+  Every service you run reports its CPU, memory and disk. The database shows
+  its slow queries. Every HTTP request leaves a log line you can search. When
+  errors rise, a disk fills or the site goes down, a person hears about it
+  within minutes, through a channel they actually watch.
+default_scope: project
+legacy_id: 12-monitoring
+before_you_start:
+  - List every service in production, including databases, caches, queues, workers and scheduled jobs.
+  - Get read access to the monitoring tool, the log tool and the hosting dashboard.
+  - Get a read-only database user for the slow query checks.
+  - Find out which channel or on-call tool receives alerts.
+origin: rodric

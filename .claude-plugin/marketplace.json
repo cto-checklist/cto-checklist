@@ -1,0 +1,11 @@
+{
+  "name": "cto-checklist",
+  "owner": { "name": "Rodric Haddad" },
+  "plugins": [
+    {
+      "name": "cto-checklist",
+      "source": "./",
+      "description": "Audit any codebase against The Ultimate CTO Checklist."
+    }
+  ]
+}

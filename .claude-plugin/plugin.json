@@ -1,0 +1,9 @@
+{
+  "name": "cto-checklist",
+  "description": "Audit any codebase against The Ultimate CTO Checklist: evidence-backed verdicts, a scorecard, and a list of what to fix first.",
+  "version": "2.0.0",
+  "author": { "name": "Rodric Haddad", "url": "https://www.cto-checklist.com" },
+  "homepage": "https://www.cto-checklist.com",
+  "license": "MIT",
+  "keywords": ["audit", "cto", "checklist", "production-readiness", "due-diligence"]
+}

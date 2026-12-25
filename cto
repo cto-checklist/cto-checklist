@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the CLI from source. For development inside this repository.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "$DIR/node_modules/.bin/tsx" "$DIR/packages/cli/src/bin.ts" "$@"

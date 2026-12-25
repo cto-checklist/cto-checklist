@@ -1,0 +1,23 @@
+{
+  "name": "cto-checklist-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck",
+    "lint:checklist": "tsx packages/cli/src/bin.ts lint",
+    "catalog": "tsx packages/cli/src/bin.ts catalog --out dist/catalog.json",
+    "web:dev": "pnpm --filter @cto-checklist/web dev",
+    "web:build": "pnpm --filter @cto-checklist/web build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

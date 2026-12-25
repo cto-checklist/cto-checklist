@@ -1,0 +1,16 @@
+slug: rate-limiting
+title: Rate Limiting
+prefix: RATE
+summary: Every endpoint has a ceiling per client, and hitting it gives a clear answer instead of an outage.
+goal: >
+  One angry script, one broken client or one bot cannot take the app down for
+  everyone else. Limits are counted per client, tighter where a request costs
+  money or guards an account. A client that hits a limit gets a proper 429
+  that says when to try again, and it could have read the limit beforehand.
+default_scope: project
+legacy_id: 30-rate-limiting
+before_you_start:
+  - List every layer that could hold a limit (Cloudflare or another CDN, nginx, API gateway, app middleware).
+  - Know how to start the app locally, or have a staging URL you are allowed to send bursts of traffic to.
+  - Never run a burst test against production without written permission.
+origin: expanded

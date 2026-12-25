@@ -1,0 +1,17 @@
+slug: error-reporting
+title: Error Reporting
+prefix: ERR
+summary: Every production error is captured, readable, tied to a release, and turned into a fix with the help of AI.
+goal: >
+  When something throws in production, you know within minutes, see the exact
+  line of your own code, and know which deploy introduced it. Reports hold no
+  personal data you did not choose to send. An agent reads the errors on a
+  schedule, sorts them, and opens pull requests for the ones it can fix, so
+  the inbox shrinks without anybody having to remember it.
+default_scope: project
+legacy_id: 19-error-reporting
+before_you_start:
+  - Find out which error tracker is used (Sentry or an equivalent) and get read access to it.
+  - For Sentry, create an auth token that can only read issues, events and releases.
+  - List the parts that can throw, such as browser, server, workers and scheduled jobs. Each needs its own setup.
+origin: rodric

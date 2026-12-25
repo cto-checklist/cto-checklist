@@ -1,0 +1,16 @@
+slug: llm-features
+title: LLM Features
+prefix: LLM
+summary: Product features that call a language model are safe to expose, tested before they change, and cannot run up a bill or go down with the provider.
+goal: >
+  The product treats the model as a clever outside service that can be wrong,
+  slow, expensive or tricked. What it writes is checked before it is used.
+  Prompt and model changes are tested before they ship. One user cannot see
+  another user's data through it, and one account cannot spend the month's
+  budget in a night.
+default_scope: project
+before_you_start:
+  - List every feature that calls a model, the provider it uses and what the model is allowed to do.
+  - Have a local or staging environment with a sandbox provider key and a small spend limit.
+  - Get read access to the provider's console for usage, limits and data settings.
+origin: added

@@ -1,0 +1,246 @@
+---
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import { counts, domains, index, items, itemUrl, itemsIn, md, sections, SEVERITY_LABEL } from "../lib/catalog";
+import { SAMPLE, sampleAudit } from "../lib/sample";
+import { site } from "../lib/site";
+
+const { scorecard: s } = sampleAudit();
+const t = s.totals;
+const total = t.total || 1;
+
+// One hard question from each of twelve areas, critical items first.
+const wallSections = [
+  "high-availability-backups", "identity-offboarding", "secrets-management", "deployments",
+  "rollback-recovery", "incident-response", "authentication-endpoints", "agent-readiness",
+  "monitoring", "database-connections", "payments-billing", "supply-chain",
+];
+const wall = wallSections
+  .map((slug) => itemsIn(slug).find((i) => i.severity === "critical") ?? itemsIn(slug)[0])
+  .filter((i) => i !== undefined);
+
+const exemplar = index.item("HEALTH-001")!;
+const fails = s.critical_failures.slice(0, 2);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Version {index.catalog.version} · {counts.items} checks · free and open</p>
+        <h1>An engineering audit your <mark>coding agent</mark> can run.</h1>
+        <p class="lede">
+          {counts.items} checks across {counts.sections} areas, from Git setup to incident response.
+          Each one says what good looks like, how to prove it and how to fix it.
+          Point Claude Code, Codex or any other agent at your repo. Get a graded report with evidence.
+        </p>
+        <div class="btn-row">
+          <a class="btn green" href="/start/">Run an audit</a>
+          <a class="btn ghost" href="/checklist/">Read the checklist</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>{counts.critical}</strong> critical checks</li>
+          <li><strong>{counts.auto}</strong> need no human</li>
+          <li><strong>0</strong> lines of your code leave your machine</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card reportcard" aria-label="Sample audit report">
+          <div class="reportcard-top">
+            <div class={`stamp ${s.grade}`}>{s.grade}</div>
+            <div>
+              <div class="who">{SAMPLE.org} · {SAMPLE.targetName}</div>
+              <div class="score">{s.score}<small> / 100</small></div>
+              <p class="headline">{s.critical_failures.length} critical items are failing.</p>
+            </div>
+          </div>
+          <div class="bar" role="img" aria-label={`${t.pass} pass, ${t.partial} partial, ${t.fail} fail`}>
+            <span class="pass" style={`flex:${t.pass / total}`}></span>
+            <span class="partial" style={`flex:${t.partial / total}`}></span>
+            <span class="fail" style={`flex:${t.fail / total}`}></span>
+            <span class="blocked" style={`flex:${t.blocked / total}`}></span>
+            <span class="other" style={`flex:${(t.waived + t.not_applicable + t.unaudited) / total}`}></span>
+          </div>
+          <p class="legend">{t.pass} pass · {t.partial} partial · {t.fail} fail · {t.blocked} blocked · {s.coverage}% checked</p>
+          {fails.map((f) => (
+            <div class="finding">
+              <div class="finding-head"><span class="pill fail">Fail</span><span class="id">{f.id}</span><span class="chip critical">Critical</span></div>
+              <p><strong>{f.title}</strong>{f.summary}</p>
+            </div>
+          ))}
+          <a class="more" href="/report/">Open the full sample report →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">What it asks</p>
+        <h2>Questions you should be able to answer today.</h2>
+        <p class="lede">Every check starts with a plain question. If the honest answer is "I am not sure", that is the finding.</p>
+      </div>
+      <div class="questions">
+        {wall.map((i) => (
+          <a class="q" href={itemUrl(i.id)}>
+            <span class="q-text">{i.question}</span>
+            <span class="q-foot"><span class="id">{i.id}</span><span>{index.section(i.section)!.title}</span></span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:14px"><a href="/checklist/"><strong>See all {counts.items} checks →</strong></a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps. Your agent does the reading.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Describe your project</h3>
+          <p>Create a workspace and add a repo. The tool works out what applies: no payments, no payment checks.</p>
+          <Code code={`npx ${site.pkg} init\nnpx ${site.pkg} project add api --path ../api`} />
+        </li>
+        <li class="step">
+          <h3>Let the agent audit</h3>
+          <p>The agent follows each check's steps, reads your code, runs read-only commands and writes down what it found.</p>
+          <Code code={`npx ${site.pkg} audit api`} />
+        </li>
+        <li class="step">
+          <h3>Read the report</h3>
+          <p>A grade, the critical failures and a fix list ordered by value. Every verdict links to its evidence.</p>
+          <Code code={`npx ${site.pkg} report api --open`} />
+        </li>
+      </ol>
+      <p style="margin-top:22px"><a href="/how-it-works/"><strong>How it works in detail →</strong></a></p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">Inside one check</p>
+        <h2>Written so nobody has to guess.</h2>
+        <p class="lede">Most checklists say "have health checks". This one says what a pass is, which commands prove it and what to do when it fails.</p>
+      </div>
+      <div class="anatomy">
+        <ul class="anatomy-list">
+          <li><strong>Why it matters</strong><span>The outage or breach this check prevents, as a story.</span></li>
+          <li><strong>What good looks like</strong><span>The target, in a few bullet points.</span></li>
+          <li><strong>How to verify</strong><span>Numbered steps with real commands. Safe to run.</span></li>
+          <li><strong>Verdict</strong><span>Exactly what counts as pass, partial and fail.</span></li>
+          <li><strong>How to fix</strong><span>The shortest path to a pass.</span></li>
+          <li><strong>Exceptions</strong><span>When it is fine to skip it, and how to record that.</span></li>
+        </ul>
+        <article class="card sheet">
+          <div class="sheet-head">
+            <span class="id">{exemplar.id}</span>
+            <span class={`chip ${exemplar.severity}`}>{SEVERITY_LABEL[exemplar.severity]}</span>
+            <span class="chip outline">{index.section(exemplar.section)!.title}</span>
+          </div>
+          <h3>{exemplar.title}</h3>
+          <blockquote>{exemplar.question}</blockquote>
+          <h4>What good looks like</h4>
+          <div set:html={md(exemplar.body.good)} />
+          <h4>Verdict</h4>
+          <div class="fade" set:html={md(exemplar.body.verdict)} />
+          <p style="margin:14px 0 0"><a href={itemUrl(exemplar.id)}><strong>Read the whole check →</strong></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">What it covers</p>
+        <h2>{counts.domains} domains. {counts.sections} areas. {counts.items} checks.</h2>
+        <p class="lede">It covers the whole job, not just security. Skip what does not fit your stage. The tool does that for you.</p>
+      </div>
+      <div class="domains">
+        {domains.map((d) => {
+          const secs = sections.filter((x) => d.sections.includes(x.slug));
+          const n = items.filter((i) => d.sections.includes(i.section)).length;
+          return (
+            <a class="domain" href={`/checklist/#${d.id}`}>
+              <h3>{d.title}</h3>
+              <p>{d.summary}</p>
+              <div class="domain-secs">{secs.slice(0, 4).map((x) => x.title).join(" · ")}{secs.length > 4 ? ` · and ${secs.length - 4} more` : ""}</div>
+              <div class="domain-foot"><span>{secs.length} areas</span><span>{n} checks</span></div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">The rules it plays by</p>
+        <h2>An audit is only worth what its evidence is worth.</h2>
+      </div>
+      <div class="principles">
+        <div class="principle"><h3>Evidence decides</h3><p>A pass needs something observed: command output, a file and a line, an API response. "Probably fine" is not a pass.</p></div>
+        <div class="principle"><h3>"Blocked" is an honest answer</h3><p>When the agent cannot reach something, it says so and says what it needs. It never guesses a pass.</p></div>
+        <div class="principle"><h3>Exceptions are fine when written down</h3><p>Not every check fits every company. Waive one with a reason, a name and a review date. It stays visible in the report.</p></div>
+        <div class="principle"><h3>Your code stays with you</h3><p>The audit runs on your machine with your own agent. Results are Markdown files in your own repository.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">Use the agent you already have</p>
+        <h2>No new tool to trust.</h2>
+        <p class="lede">The checklist is plain Markdown. Any agent that can read files and run commands can audit with it.</p>
+      </div>
+      <ul class="harness">
+        <li>Claude Code</li><li>Claude Agent SDK</li><li>Codex</li><li>Gemini CLI</li><li>OpenCode</li><li>Cursor</li><li>Any MCP client</li>
+      </ul>
+      <div class="three">
+        <div class="card panel"><span class="tag">Command line</span><h3>One command</h3><p>Runs the whole audit, section by section, and picks up where it stopped.</p><a href="/start/#cli"><strong>Use the CLI →</strong></a></div>
+        <div class="card panel"><span class="tag">MCP server</span><h3>Inside your agent</h3><p>Your agent browses checks, gets a brief and records results through nine tools.</p><a href="/start/#mcp"><strong>Add the MCP server →</strong></a></div>
+        <div class="card panel"><span class="tag">Copy and paste</span><h3>One check at a time</h3><p>Every check has a button that copies it as a prompt. Paste it into any agent.</p><a href="/checklist/"><strong>Pick a check →</strong></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">Want it done for you?</p>
+        <h2>Two ways to get help.</h2>
+      </div>
+      <div class="two">
+        <div class="card panel feature">
+          <span class="tag">Audit service</span>
+          <h3>An audit run and read by a CTO</h3>
+          <p>{site.author} runs the audit with your team, checks the findings by hand and walks you through what to fix first.</p>
+          <a class="btn" href="/service/">See the audit service</a>
+        </div>
+        <div class="card panel" id="cloud-teaser">
+          <span class="tag">Cloud</span>
+          <h3>History, trends and a link for the board</h3>
+          <p>Push your results to a private dashboard. Track every project over time. Share a read-only report.</p>
+          <a class="btn ghost" href="/service/#cloud">See the cloud plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cta-band">
+    <div class="wrap">
+      <h2>Find out what is true about your engineering.</h2>
+      <p class="lede">It takes one command and the agent you already pay for.</p>
+      <div class="btn-row">
+        <a class="btn green" href="/start/">Run an audit</a>
+        <a class="btn ghost" href="/checklist/">Read the checklist</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+slug: technical-debt-tracking
+title: Technical Debt Tracking
+prefix: DEBT
+summary: Whether technical debt is written down, reviewed and paid off, and whether the numbers show it shrinking or growing.
+goal: >
+  You can name your worst technical debt and say what each item costs you.
+  The list is reviewed every quarter, some time in every cycle goes to
+  paying it off, and closed items prove it. Simple numbers from the code,
+  such as complexity, outdated dependencies and old TODOs, show whether
+  things are getting better or worse.
+default_scope: [org, project]
+legacy_id: 40-technical-debt-tracking
+before_you_start:
+  - Find out where the team tracks work (GitHub Issues, Linear, Jira, a document) and which label or project marks debt.
+  - Get read access to that tracker. The commands here use GitHub Issues, so adapt them for other tools.
+  - Clone the repo with its full history. A shallow clone cannot show age or trends.
+  - Learn the planning rhythm (sprints, monthly, none).
+origin: expanded

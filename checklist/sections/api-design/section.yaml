@@ -1,0 +1,16 @@
+slug: api-design
+title: API Design
+prefix: API
+summary: The API checks everything it receives, never mixes user input into code, and can change without breaking the people who depend on it.
+goal: >
+  Nothing a client sends is trusted until the server has checked it. User
+  input cannot become SQL, and it cannot become a script in another user's
+  browser. One user cannot reach another user's records. Traffic comes in
+  through one front door, and breaking changes reach consumers with warning.
+default_scope: project
+legacy_id: 31-api-design
+before_you_start:
+  - Know who calls the API (your own frontend, mobile apps, partners, the public).
+  - Have the app running locally with a disposable database, because several checks send hostile input.
+  - Have two ordinary test accounts that own different data.
+origin: expanded

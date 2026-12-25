@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+---
+<Base title="Contact" description="Ask about a guided audit or early access to CTO Checklist Cloud.">
+  <div class="wrap page-head narrow" style="margin-inline:auto;padding-bottom:100px">
+    <p class="eyebrow">Contact</p>
+    <h1>Talk to {site.author.split(" ")[0]}.</h1>
+    {site.contactEmail ? (
+      <Fragment>
+        <p class="lede">Write a few lines about what you build, how big the team is and what you want to find out.</p>
+        <p><a class="btn green" href={`mailto:${site.contactEmail}?subject=CTO%20Checklist`}>{site.contactEmail}</a></p>
+      </Fragment>
+    ) : (
+      <p class="lede">Contact details are being set up. In the meantime, the whole checklist is free to use. <a href="/start/">Run an audit yourself</a>.</p>
+    )}
+    {site.authorUrl && <p>Or find him at <a href={site.authorUrl}>{site.authorUrl.replace(/^https?:\/\//, "")}</a>.</p>}
+  </div>
+</Base>

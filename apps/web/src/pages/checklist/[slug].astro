@@ -1,0 +1,113 @@
+---
+import Base from "../../layouts/Base.astro";
+import ItemRow from "../../components/ItemRow.astro";
+import type { Item, Section } from "@cto-checklist/core";
+import {
+  agentPrompt, AUTOMATION_LABEL, catalog, domainOf, EFFORT_LABEL, index, itemBodyParts, items, itemsIn,
+  itemUrl, neighbours, sections, sectionUrl, SEVERITY_LABEL, STAGE_LABEL,
+} from "../../lib/catalog";
+
+export function getStaticPaths() {
+  return [
+    ...sections.map((section) => ({ params: { slug: section.slug }, props: { kind: "section" as const, section } })),
+    ...items.map((item) => ({ params: { slug: item.id.toLowerCase() }, props: { kind: "item" as const, item } })),
+  ];
+}
+type Props = { kind: "section"; section: Section } | { kind: "item"; item: Item };
+const props = Astro.props as Props;
+
+const item = props.kind === "item" ? props.item : null;
+const section = props.kind === "section" ? props.section : index.section(item!.section)!;
+const domain = domainOf(section.slug);
+const parts = item ? itemBodyParts(item) : [];
+const { prev, next } = item ? neighbours(item) : {};
+const related = item ? item.related.map((id) => index.item(id)).filter((x): x is Item => !!x) : [];
+const sectionItems = itemsIn(section.slug);
+const secIndex = sections.findIndex((s) => s.slug === section.slug);
+---
+{item ? (
+  <Base title={`${item.id}: ${item.title}`} description={item.summary}>
+    <div class="wrap item-head">
+      <p class="crumbs"><a href="/checklist/">Checklist</a><span>/</span><a href={`/checklist/#${domain.id}`}>{domain.title}</a><span>/</span><a href={sectionUrl(section.slug)}>{section.title}</a></p>
+      <div class="chips">
+        <span class="id">{item.id}</span>
+        <span class={`chip ${item.severity}`}>{SEVERITY_LABEL[item.severity]}</span>
+        <span class="chip outline">{STAGE_LABEL[item.stage]} stage</span>
+        {item.status === "proposed" && <span class="chip proposed">Proposed · new in version 2</span>}
+      </div>
+      <h1>{item.title}</h1>
+      <p class="pull">{item.question}</p>
+      <p class="lede">{item.summary}</p>
+    </div>
+    <div class="wrap item-grid">
+      <article class="prose">
+        {parts.map((p) => (
+          <section class={p.key === "verdict" ? "verdict" : undefined} id={p.key}>
+            <h2>{p.heading}</h2>
+            <div set:html={p.html} />
+          </section>
+        ))}
+        <nav class="pager" aria-label="More checks">
+          {prev ? <a href={itemUrl(prev.id)}><small>← {prev.id}</small>{prev.title}</a> : <span></span>}
+          {next ? <a class="next" href={itemUrl(next.id)}><small>{next.id} →</small>{next.title}</a> : <span></span>}
+        </nav>
+      </article>
+      <aside class="side">
+        <div class="card">
+          <h4>Run this check</h4>
+          <p>Copy it as a prompt. Paste it into Claude Code, Codex or any agent, inside your repo.</p>
+          <button class="btn green" type="button" data-copy="#prompt">Copy as a prompt</button>
+          <textarea id="prompt" hidden readonly>{agentPrompt(item)}</textarea>
+          <p style="margin:12px 0 0;font-size:14px"><a href={`/checklist/${item.id.toLowerCase()}.md`}>Plain Markdown</a> · <a href="/start/">Run the whole audit</a></p>
+        </div>
+        <div class="card">
+          <h4>At a glance</h4>
+          <dl class="facts">
+            <div><dt>Severity</dt><dd>{SEVERITY_LABEL[item.severity]}{item.severity_note ? `. ${item.severity_note}` : ""}</dd></div>
+            <div><dt>Starts at</dt><dd>{STAGE_LABEL[item.stage]} stage</dd></div>
+            <div><dt>Checked</dt><dd>{item.scope.includes("org") && item.scope.includes("project") ? "For the company and each project" : item.scope.includes("org") ? "Once for the company" : "For each project"}</dd></div>
+            <div><dt>Who checks</dt><dd>{AUTOMATION_LABEL[item.automation]}</dd></div>
+            <div><dt>Fix effort</dt><dd>{EFFORT_LABEL[item.effort]}</dd></div>
+            {item.applies_when.length > 0 && <div><dt>Applies to</dt><dd>{item.applies_when.map((t) => catalog.traits[t] ?? t).join(" ")}</dd></div>}
+          </dl>
+        </div>
+        {related.length > 0 && (
+          <div class="card">
+            <h4>Related checks</h4>
+            <ul class="related">
+              {related.map((r) => <li><a href={itemUrl(r.id)}><span class="id">{r.id}</span> <span>{r.title}</span></a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+    <div class="mobile-cta"><button class="btn green" type="button" data-copy="#prompt">Copy as a prompt for your agent</button></div>
+  </Base>
+) : (
+  <Base title={section.title} description={section.summary}>
+    <div class="wrap page-head">
+      <p class="crumbs"><a href="/checklist/">Checklist</a><span>/</span><a href={`/checklist/#${domain.id}`}>{domain.title}</a></p>
+      <p class="eyebrow">{sectionItems.length} checks · prefix {section.prefix}</p>
+      <h1>{section.title}</h1>
+      <p class="lede">{section.summary}</p>
+    </div>
+    <div class="wrap narrow" style="margin-left:auto;margin-right:auto;max-width:900px;padding-bottom:80px">
+      <div class="callout" style="margin-bottom:28px">
+        <p><strong>The goal.</strong> {section.goal}</p>
+      </div>
+      {section.before_you_start.length > 0 && (
+        <div class="prose" style="margin-bottom:28px">
+          <h3>Before you start</h3>
+          <ul>{section.before_you_start.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      )}
+      <ul class="rows" style="border-top:2px solid var(--ink)">
+        {sectionItems.map((i) => <ItemRow item={i} />)}
+      </ul>
+      <nav class="pager" aria-label="More areas">
+        {sections[secIndex - 1] ? <a href={sectionUrl(sections[secIndex - 1]!.slug)}><small>← Previous area</small>{sections[secIndex - 1]!.title}</a> : <span></span>}
+        {sections[secIndex + 1] ? <a class="next" href={sectionUrl(sections[secIndex + 1]!.slug)}><small>Next area →</small>{sections[secIndex + 1]!.title}</a> : <span></span>}
+      </nav>
+    </div>
+  </Base>
+)}

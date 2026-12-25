@@ -1,0 +1,165 @@
+# The Ultimate CTO Checklist — manifest
+#
+# This file is the table of contents for the standard. Every section listed
+# here has a folder under sections/<slug>/ holding a section.yaml and one
+# Markdown file per audit item.
+#
+# Run `pnpm lint:checklist` after editing anything in this folder.
+
+name: The Ultimate CTO Checklist
+version: 2.0.0
+license: CC-BY-4.0
+homepage: https://www.cto-checklist.com
+
+# How bad is it if this item fails?
+severities:
+  critical:
+    label: Critical
+    weight: 5
+    description: Failing this can cause an outage, a breach, data loss or lost revenue. Fix before anything else.
+  recommended:
+    label: Recommended
+    weight: 2
+    description: Failing this slows the team down or raises risk over time. Plan it into normal work.
+  optional:
+    label: Optional
+    weight: 1
+    description: Worth having once the basics are solid. Skip it without guilt if it does not fit.
+
+# When does this item start to matter?
+# A project is audited against its own stage and every stage below it.
+stages:
+  foundation:
+    label: Foundation
+    order: 1
+    description: Any app with real users. If it is in production, these apply.
+  growth:
+    label: Growth
+    order: 2
+    description: Paying customers and a team of more than a couple of engineers.
+  scale:
+    label: Scale
+    order: 3
+    description: Serious money or traffic. Downtime is measured in dollars per minute.
+
+# Who is audited?
+scopes:
+  org: Checked once for the whole company (policies, accounts, tooling).
+  project: Checked for each codebase or deployed service.
+
+# Facts about a project that decide which items apply.
+# An item with `applies_when: [database]` is skipped for a project that has no database.
+traits:
+  web-frontend: Serves pages or a web app to browsers.
+  http-api: Exposes HTTP endpoints (REST, GraphQL, RPC, webhooks).
+  public-api: Has an API that outside developers or customers integrate with.
+  database: Stores data in a database it is responsible for.
+  cache-store: Uses Redis, Memcached or a similar store.
+  background-jobs: Runs queues, workers, cron jobs or scheduled tasks.
+  user-accounts: End users sign in.
+  admin-panel: Has an internal admin or back-office interface.
+  payments: Takes money (cards, subscriptions, payouts).
+  email-sending: Sends transactional or marketing email.
+  personal-data: Stores personal data about real people.
+  eu-users: Has users in the EU, EEA or UK.
+  multi-language: Is offered in more than one language.
+  llm-features: Calls a language model as part of the product.
+  coding-agents: The team uses AI coding agents on this codebase.
+  containers: Ships as container images.
+  third-party-apis: Depends on outside services at request time.
+
+# Sections grouped into domains, in reading order.
+domains:
+  - id: codebase
+    title: Codebase
+    summary: Can a new engineer, or an agent, clone this and trust what they find?
+    sections:
+      - git-repo-setup
+      - dependencies
+      - testing-code-metrics
+      - code-architecture
+      - technical-debt-tracking
+
+  - id: delivery
+    title: Delivery
+    summary: How a change gets from a laptop to production, and back out again.
+    sections:
+      - development-workflow
+      - environments
+      - deployments
+      - feature-flags
+      - rollback-recovery
+      - load-stress-testing
+
+  - id: data
+    title: Data
+    summary: The database is the company. Who can touch it, and can you get it back?
+    sections:
+      - database-connections
+      - database-tooling
+      - data-retention
+      - high-availability-backups
+
+  - id: reliability
+    title: Reliability
+    summary: What breaks, how you find out, and how fast you recover.
+    sections:
+      - resilience
+      - background-jobs
+      - health-endpoints
+      - monitoring
+      - performance-monitoring
+      - error-reporting
+      - incident-response
+
+  - id: security
+    title: Security
+    summary: Who can get in, what they can reach, and whether you would notice.
+    sections:
+      - authentication-endpoints
+      - access-control
+      - identity-offboarding
+      - secrets-management
+      - infrastructure-security
+      - supply-chain
+      - api-design
+      - rate-limiting
+      - content-security-policy
+      - client-side-security
+      - admin-features
+      - intrusion-detection
+
+  - id: product-surface
+    title: Product surface
+    summary: Everything the customer's browser and inbox actually receive.
+    sections:
+      - domains-dns
+      - email-deliverability
+      - caching
+      - frontend-performance
+      - accessibility
+      - internationalization
+      - analytics
+
+  - id: ai
+    title: AI and agents
+    summary: Agents write your code and models sit in your product. Both need guard rails.
+    sections:
+      - agent-readiness
+      - llm-features
+
+  - id: compliance
+    title: Compliance and money
+    summary: The obligations that arrive by email from a lawyer or a cloud invoice.
+    sections:
+      - gdpr-privacy-compliance
+      - payments-billing
+      - cost-monitoring-budget-alerts
+
+  - id: team
+    title: Team and leadership
+    summary: Whether the knowledge lives in the system or in two people's heads.
+    sections:
+      - documentation
+      - developer-onboarding
+      - cto-workspace

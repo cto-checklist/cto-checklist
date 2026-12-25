@@ -1,0 +1,16 @@
+slug: documentation
+title: Documentation
+prefix: DOC
+summary: Living documentation of what the product does and how its hard parts work, readable by people and by agents.
+goal: >
+  Anyone can read the docs and understand what the product does. An engineer,
+  or an agent, can open one page on payments and learn how the flow works,
+  where it breaks and what to check. The pages describe the code as it is
+  today, because they change in the same pull request.
+default_scope: project
+legacy_id: 14-documentation
+before_you_start:
+  - Find out where docs live (in the repo, a docs site, Notion, a wiki) and get access.
+  - Have a full clone with history, so you can compare the age of docs and code.
+  - Ask which parts of the system people are afraid to touch. Those need docs most.
+origin: rodric

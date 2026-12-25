@@ -1,0 +1,16 @@
+slug: incident-response
+title: Incident Response
+prefix: IR
+summary: When production breaks at 3am, a named person is woken up, has steps to follow, knows whom to call, and the same thing does not happen twice.
+goal: >
+  Every serious alert reaches a person who knows it is theirs. That person has
+  written steps for the common problems and a phone number for when the steps
+  run out. Afterwards the team looks at what in the system allowed it, without
+  blaming anyone, and the fixes really get done.
+default_scope: org
+legacy_id: 35-incident-response
+before_you_start:
+  - Know whether the business needs cover outside working hours.
+  - Get read access to the paging tool, the monitoring tool and the issue tracker.
+  - List the incidents of the last 12 months, even roughly. They are the best evidence in this section.
+origin: expanded

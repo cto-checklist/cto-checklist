@@ -1,0 +1,18 @@
+slug: infrastructure-security
+title: Infrastructure Security
+prefix: SEC
+summary: Whether every environment sits behind Cloudflare, the origin is unreachable from outside, and the edge sends the right headers.
+goal: >
+  Every public hostname goes through Cloudflare or an equivalent, and nobody
+  can reach a server by going around it. Browsers only ever use HTTPS. Response
+  headers say nothing about the stack. Outside scripts cannot change without
+  you knowing. If someone issues a certificate for your domain, you hear about
+  it the same day.
+default_scope: [org, project]
+legacy_id: 13-infrastructure-security
+before_you_start:
+  - List every hostname per environment (production, staging, dev), including API and admin hosts.
+  - Get a read-only Cloudflare API token with zone, DNS and zone settings read access, or the same for your provider.
+  - Get read access to the hosting account, so you can see firewalls and public IPs.
+  - Get written permission before probing an origin IP or scanning ports.
+origin: rodric

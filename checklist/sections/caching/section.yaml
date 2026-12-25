@@ -1,0 +1,16 @@
+slug: caching
+title: Caching
+prefix: CACHE
+summary: Whether static files come from the edge, change name when they change, and private responses are never shared.
+goal: >
+  JavaScript, CSS, images and fonts are served from Cloudflare or an equivalent
+  and almost never from your server. A deploy reaches every user on their next
+  page load, with no hard refresh. Nothing personal is ever stored in a shared
+  cache.
+default_scope: project
+legacy_id: 21-caching
+before_you_start:
+  - Get the production URL, or a staging URL behind the same CDN.
+  - Know which CDN and build tool the project uses.
+  - Have a test account, so you can request logged-in pages.
+origin: rodric

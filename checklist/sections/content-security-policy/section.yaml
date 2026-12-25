@@ -1,0 +1,16 @@
+slug: content-security-policy
+title: Content Security Policy
+prefix: CSP
+summary: A browser-side rule that decides which scripts may run on your pages, so one missed XSS bug does not become a breach.
+goal: >
+  The browser refuses to run a script you did not approve, even when a bug
+  lets an attacker put one on the page. The policy was tried in report-only
+  mode first, so it never surprised real users. Violations are collected and
+  someone reads them. Every outside source on the list has a reason to be there.
+default_scope: project
+legacy_id: 32-content-security-policy
+before_you_start:
+  - Have the production and staging URLs, because the headers the browser receives are the evidence that counts.
+  - Know where headers can be set (app code, nginx, Cloudflare, hosting platform config).
+  - List the third-party scripts on the site (analytics, tag manager, chat, payments, fonts).
+origin: expanded

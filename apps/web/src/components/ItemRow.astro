@@ -1,0 +1,19 @@
+---
+import type { Item } from "@cto-checklist/core";
+import { itemUrl, SEVERITY_LABEL, STAGE_LABEL } from "../lib/catalog";
+interface Props { item: Item; }
+const { item } = Astro.props;
+const hay = `${item.id} ${item.title} ${item.question} ${item.summary}`.toLowerCase();
+---
+<li class="rowitem" data-item data-sev={item.severity} data-stage={item.stage} data-auto={item.automation} data-text={hay}>
+  <a href={itemUrl(item.id)}>
+    <span class="id">{item.id}</span>
+    <span class="t">{item.title}</span>
+    <span class="chips">
+      {item.status === "proposed" && <span class="chip proposed" title="New in version 2. Still under review.">Proposed</span>}
+      <span class={`chip ${item.severity}`}>{SEVERITY_LABEL[item.severity]}</span>
+      <span class="chip outline">{STAGE_LABEL[item.stage]}</span>
+    </span>
+    <span class="s">{item.question}</span>
+  </a>
+</li>

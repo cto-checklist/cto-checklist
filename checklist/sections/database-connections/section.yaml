@@ -1,0 +1,18 @@
+slug: database-connections
+title: Database and Connections
+prefix: DB
+summary: How the app connects to its database, how the schema changes safely, and who is able to destroy it.
+goal: >
+  The app survives a traffic spike without running the database out of
+  connections. Every migration has run against a real database before it
+  reaches production. The app's own user cannot destroy the data, a read-only
+  user exists for looking around, and the admin password is in the hands of
+  one or two people.
+default_scope: project
+legacy_id: 05-database-connections
+before_you_start:
+  - Know the database engine and version, and how the app connects to it.
+  - Have Docker running so you can start a throwaway database.
+  - Have read access to the CI configuration.
+  - Know who can answer questions about production database users and passwords.
+origin: rodric

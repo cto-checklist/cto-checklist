@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+coverage/
+.roughdraft/
+/tmp/
+packages/cli/skills/

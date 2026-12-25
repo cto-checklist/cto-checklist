@@ -1,0 +1,16 @@
+slug: analytics
+title: Analytics
+prefix: ANA
+summary: Events are tracked on your server, land in a warehouse you own, and answer questions for people who do not write SQL.
+goal: >
+  You own your analytics data. Events are sent from the server, stored in a
+  warehouse you control, and still there if a vendor closes your account.
+  Anyone in the company can open a dashboard and answer a question. The same
+  setup shows how engineering is doing, from pull requests to deploys.
+default_scope: [org, project]
+legacy_id: 18-analytics
+before_you_start:
+  - Find out which analytics tools are in use, including the ones marketing added.
+  - Get read access to the data warehouse and the reporting tool, if they exist.
+  - Know which consent rules apply to your users. Server-side tracking does not remove the need for consent.
+origin: rodric

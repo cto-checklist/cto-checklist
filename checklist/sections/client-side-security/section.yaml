@@ -1,0 +1,16 @@
+slug: client-side-security
+title: Client-Side Security
+prefix: CSS
+summary: Whether login tokens and personal data in the browser are out of reach of a malicious script or another website.
+goal: >
+  A bad script on the page cannot read a session token, because no token is
+  where JavaScript can reach it. Browser storage holds preferences and nothing
+  that matters. Another website cannot act as your logged-in user. The rules
+  for tokens are written down, and someone checks that the code follows them.
+default_scope: project
+legacy_id: 23-client-side-security
+before_you_start:
+  - Get the codebase and find out which auth library it uses.
+  - Get a test account, on staging if possible, so you can log in and inspect cookies.
+  - Find out whether the app uses JWTs, server-side sessions, or both.
+origin: rodric

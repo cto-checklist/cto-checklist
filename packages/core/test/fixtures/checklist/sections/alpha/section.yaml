@@ -1,0 +1,8 @@
+slug: alpha
+title: Alpha Section
+prefix: AL
+summary: The first test section.
+goal: Everything in alpha is in place and proven.
+default_scope: project
+legacy_id: 01-alpha
+origin: rodric

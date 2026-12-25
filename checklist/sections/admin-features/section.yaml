@@ -1,0 +1,16 @@
+slug: admin-features
+title: Admin Features
+prefix: ADM
+summary: Whether staff can run the business from the admin panel, and whether the panel itself is watched, reviewed and quick to lock.
+goal: >
+  Staff can see and manage every customer-facing feature without opening the
+  database. Everyone with admin access is known and still needs it. Their
+  logins and actions are recorded, and any one of them can be cut off in
+  under a minute.
+default_scope: project
+legacy_id: 15-admin-features
+before_you_start:
+  - Find where the admin interface lives. It may be a route in the app, a separate app, or a low-code tool.
+  - Have a local or staging environment with two admin test users and one ordinary user.
+  - List the main customer-facing features. ADM-001 compares against that list.
+origin: rodric

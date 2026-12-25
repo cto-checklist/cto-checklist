@@ -1,0 +1,16 @@
+slug: resilience
+title: Resilience
+prefix: RES
+summary: What the app does during a request when something it depends on is slow, broken or gone, and when the app itself is told to stop.
+goal: >
+  An outside service can go down and the app stays up. Only the features that
+  need that service are affected. Every outbound call gives up after a known
+  time, retries only when that is safe, and stops hammering a service that is
+  clearly down. A deploy finishes the requests it already accepted.
+default_scope: project
+legacy_id: 06-resilience
+before_you_start:
+  - Know how to start the app and its dependencies locally. Docker makes it easy to stop one at a time.
+  - List every outside service the app calls while handling a request.
+  - Ask which of them the app cannot work without.
+origin: rodric

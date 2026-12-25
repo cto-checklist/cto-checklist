@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import { counts } from "../lib/catalog";
+import { site } from "../lib/site";
+const price = (v: string | null) => v ?? "Talk to us";
+---
+<Base title="Audit service and cloud" description="Have a CTO run the audit with your team, or keep your audit history in a private dashboard.">
+  <div class="wrap page-head">
+    <p class="eyebrow">Get help</p>
+    <h1>The checklist is free. Help is here when you want it.</h1>
+    <p class="lede">Most teams can run the audit alone. Some want a second pair of eyes, or a place to keep the history. Pick what fits.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:40px">
+    <div class="three">
+      <div class="card panel">
+        <span class="tag">Do it yourself</span>
+        <h3>The open checklist</h3>
+        <div class="price">Free</div>
+        <p>Everything on this site.</p>
+        <ul>
+          <li>All {counts.items} checks</li>
+          <li>The command line tool, MCP server and skills</li>
+          <li>Reports and history in your own repo</li>
+          <li>Any agent, any model</li>
+        </ul>
+        <a class="btn ghost" href="/start/">Run an audit</a>
+      </div>
+      <div class="card panel feature">
+        <span class="tag">Audit service</span>
+        <h3>A guided audit</h3>
+        <div class="price">{price(site.prices.guidedAudit)}</div>
+        <p>{site.author} runs the audit with your team and stands behind the findings.</p>
+        <ul>
+          <li>Setup with your lead engineer</li>
+          <li>Every project and the company checks</li>
+          <li>Findings checked by hand, false alarms removed</li>
+          <li>A written summary for founders or a board</li>
+          <li>A call to agree what to fix first</li>
+          <li>A second audit later to show the change</li>
+        </ul>
+        <a class="btn" href={site.contactUrl}>Ask about a guided audit</a>
+      </div>
+      <div class="card panel" id="cloud">
+        <span class="tag">Cloud</span>
+        <h3>CTO Checklist Cloud</h3>
+        <div class="price">{price(site.prices.cloudTeam)}</div>
+        <p>A private dashboard for your results. Not open yet.</p>
+        <ul>
+          <li>Every project on one page</li>
+          <li>Score and failures over time</li>
+          <li>Read-only links for a board or a customer</li>
+          <li>An MCP endpoint so agents can ask what to fix next</li>
+          <li>Only results are uploaded, never code</li>
+        </ul>
+        <a class="btn ghost" href={site.contactUrl}>Ask for early access</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">The guided audit</p>
+        <h2>Who it is for.</h2>
+      </div>
+      <div class="three">
+        <div class="card panel"><h3>Founders without a CTO</h3><p>You need to know if what you were told about your product is true. You get plain answers and a short list.</p></div>
+        <div class="card panel"><h3>New engineering leaders</h3><p>You just joined. You need a map of the risks in your first month, with evidence, not opinions.</p></div>
+        <div class="card panel"><h3>Before a raise or a sale</h3><p>Someone will run due diligence on your engineering. Find the problems first and fix the cheap ones.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap narrow prose" style="margin-inline:auto">
+      <h2>How a guided audit runs</h2>
+      <ol>
+        <li><strong>A short call.</strong> What you build, how big the team is and what worries you.</li>
+        <li><strong>Setup.</strong> Read-only access is agreed. The audit runs on your side. Your code is not copied out.</li>
+        <li><strong>The audit.</strong> Agents do the reading. A person checks every critical finding.</li>
+        <li><strong>The report.</strong> A grade, the critical failures, a fix list and the evidence.</li>
+        <li><strong>The walk-through.</strong> One call with your team to agree the order of work.</li>
+        <li><strong>The follow-up.</strong> A second audit a few months later, compared with the first.</li>
+      </ol>
+      <h2>Questions</h2>
+      <h3>Do you see our source code?</h3>
+      <p>Only if you choose to give access. The audit can run on your machines, with your agent, and you send the results.</p>
+      <h3>Is this a penetration test or a certificate?</h3>
+      <p>No. It is an engineering audit. It checks how you build, ship and run software. It does not replace a security test, a compliance audit or legal advice.</p>
+      <h3>What if we disagree with a check?</h3>
+      <p>Then you waive it, with a reason and a review date. A good audit shows the decisions you made on purpose.</p>
+      <div class="btn-row" style="margin-top:28px"><a class="btn green" href={site.contactUrl}>Ask about a guided audit</a></div>
+    </div>
+  </section>
+</Base>

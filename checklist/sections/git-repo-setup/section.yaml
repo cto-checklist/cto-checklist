@@ -1,0 +1,19 @@
+slug: git-repo-setup
+title: Git Repo Setup
+prefix: GIT
+summary: Whether a repository can be cloned and run straight away, is protected from bad pushes, and holds only what belongs in it.
+goal: >
+  Someone new, human or agent, clones the repo and has the app running in
+  minutes without asking for a key. Nobody can push straight to the main
+  branch. Every pull request is linted and tested by CI. The repo contains
+  code and evergreen documents, with no secrets, no stale plans and no
+  personal settings.
+default_scope: project
+legacy_id: 01-git-repo-setup
+before_you_start:
+  - Make a fresh clone in an empty temporary folder. Do not audit someone's working copy, because it hides missing files and holds local changes.
+  - Make it a full clone. A shallow clone hides the history that GIT-007, GIT-009 and GIT-017 need.
+  - Sign in to the `gh` CLI with access to the repo. Admin access lets you read the full branch protection settings.
+  - Have Docker running if the project uses it for local services.
+  - Set `$OWNER` and `$REPO` to the GitHub owner and repository name.
+origin: rodric

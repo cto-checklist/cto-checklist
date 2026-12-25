@@ -1,0 +1,17 @@
+slug: authentication-endpoints
+title: Authentication and Endpoints
+prefix: AUTH
+summary: How the app decides who is calling, and whether every endpoint and webhook actually asks.
+goal: >
+  You can explain the auth system in two or three sentences, and the code
+  agrees with you. Every endpoint refuses strangers unless someone marked it
+  public on purpose. A bad request is turned away before it costs you
+  anything, and a webhook is believed only after its signature checks out.
+default_scope: project
+legacy_id: 03-authentication-endpoints
+before_you_start:
+  - Start with AUTH-001. The flow you trace there feeds every other item.
+  - Know how to run the app and its tests locally.
+  - Have two ordinary test users and one admin test user in a local or staging environment.
+  - List the providers that send webhooks to the app.
+origin: rodric

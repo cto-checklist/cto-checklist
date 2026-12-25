@@ -1,0 +1,17 @@
+slug: dependencies
+title: Dependencies and Code Quality
+prefix: DEP
+summary: Whether the libraries, language and tooling under the code are safe, supported and set up to catch mistakes early.
+goal: >
+  No known serious vulnerability sits in the lockfile, and a bot raises the
+  next one within a day. Nothing important depends on an abandoned library
+  or an expired runtime. The compiler and the linter catch mistakes before a
+  reviewer does. Installs give the same result on every machine.
+default_scope: project
+legacy_id: 02-dependencies
+before_you_start:
+  - Work in a clean clone with dependencies installed from the lockfile.
+  - Know which languages and package managers the repo uses. Some items here apply only to Node projects.
+  - Set `$OWNER` and `$REPO` to the GitHub owner and repository name.
+  - Have access to the repo's security alerts if you can get it.
+origin: rodric

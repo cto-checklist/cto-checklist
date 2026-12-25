@@ -1,0 +1,17 @@
+slug: email-deliverability
+title: Email Deliverability
+prefix: EMAIL
+summary: Whether your email is authenticated, reaches the inbox, and leaves a record you can look up.
+goal: >
+  Nobody can send convincing email from your domain except you. The email you
+  do send is signed, passes every check and lands in the inbox, and you test
+  that instead of assuming it. For any message, transactional or marketing,
+  you can see who it went to, whether it bounced, and whether it was opened.
+default_scope: org
+legacy_id: 20-domain-email-infrastructure
+before_you_start:
+  - Take the domain list from DNS-001 and mark which domains receive mail, which send it, and which do neither.
+  - List every service that sends email as you, including the helpdesk, CRM, billing and marketing tools.
+  - Get read access to the transactional and marketing email dashboards.
+  - Get read access to DNS, so you can find every DKIM selector.
+origin: rodric

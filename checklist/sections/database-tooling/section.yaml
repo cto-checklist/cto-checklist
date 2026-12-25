@@ -1,0 +1,15 @@
+slug: database-tooling
+title: Database Tooling
+prefix: DBT
+summary: Whether the team can see the shape of the database and look at real rows without asking for a favor.
+goal: >
+  Anyone on the team can open a current diagram of the database and see how
+  the tables relate. Anyone can look at rows from any table in development or
+  staging within minutes. Looking at production is possible too, through a
+  controlled and logged route.
+default_scope: project
+legacy_id: 27-database-tooling
+before_you_start:
+  - Know the database engine and the ORM or schema tool.
+  - Have a local or staging database you can connect to.
+origin: rodric

@@ -1,0 +1,17 @@
+slug: environments
+title: Environments
+prefix: ENV
+summary: Production, staging and dev exist, staging behaves like production, and strangers cannot reach the ones that are not public.
+goal: >
+  Every change has somewhere safe to be tested before customers see it.
+  Staging runs the same build in the same mode with the same settings as
+  production, so a surprise shows up there first. Dev tells engineers
+  everything, production tells users only what helps them. Nobody outside the
+  team can open staging or dev.
+default_scope: project
+legacy_id: 04-environments
+before_you_start:
+  - Have the production, staging and dev URLs, or ask for them.
+  - Have read access to the hosting platform and to GitHub deployments.
+  - Have read access to Cloudflare Zero Trust, or someone who can show you the settings.
+origin: rodric

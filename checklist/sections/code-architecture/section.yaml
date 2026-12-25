@@ -1,0 +1,16 @@
+slug: code-architecture
+title: Code Architecture
+prefix: ARCH
+summary: Whether the code stays understandable as it grows, with proof from measurements and not from opinion, and builds in minutes.
+goal: >
+  The code follows SOLID principles and someone checks that regularly, with an
+  agent doing most of the reading. Complexity and duplication are measured, so
+  you always know whether the code is healthy. A clean build takes a couple of
+  minutes, and a cached one takes seconds.
+default_scope: project
+legacy_id: 28-code-architecture
+before_you_start:
+  - Clone the repo and get a working build.
+  - Know the main language, framework and build tool.
+  - Ask which parts of the code the team is afraid to change.
+origin: rodric

@@ -1,0 +1,17 @@
+slug: secrets-management
+title: Secrets Management
+prefix: SECRET
+summary: Where passwords, keys and tokens live, how they reach the app, who can read them, and how fast you can replace one.
+goal: >
+  Secrets live in one manager and reach the app through its process
+  environment. None sit in git, in files on a server, or in code sent to the
+  browser. Each environment has its own set, few people can read production's,
+  and a leaked key can be replaced within the hour.
+default_scope: [org, project]
+legacy_id: 29-secrets-management
+before_you_start:
+  - Know which secret manager or hosting platform holds production secrets.
+  - Have permission to list secret names. You never need to see a value.
+  - Install gitleaks, or an equivalent scanner, on your machine.
+  - Record names, locations and dates only. Never copy a secret value into the audit.
+origin: rodric

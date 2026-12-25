@@ -1,0 +1,16 @@
+slug: agent-readiness
+title: Agent Readiness
+prefix: AGENT
+summary: Coding agents can build, test and change this codebase on their own, and a bad instruction or a bad day cannot reach production.
+goal: >
+  A fresh coding agent can clone the repo, follow the written instructions and
+  prove its own change works. It cannot read production secrets, reach the
+  production database or destroy anything without a person saying yes. Its
+  changes go through the same review and CI as everyone else's, and hostile
+  text it reads along the way can do very little damage.
+default_scope: project
+before_you_start:
+  - Ask which coding agents the team uses, and whether they run on laptops, in CI or in a hosted service.
+  - Have a clean machine or container with no cloud credentials for the fresh-agent tests.
+  - Have read access to the repo's pull requests, rulesets and CI history.
+origin: added

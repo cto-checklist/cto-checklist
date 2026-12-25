@@ -1,0 +1,18 @@
+slug: internationalization
+title: Internationalization
+prefix: I18N
+summary: Whether the product reads correctly in every language and region it is sold in, and whether adding the next one is routine work.
+goal: >
+  Every supported language is complete, readable and laid out properly. Dates,
+  numbers and money look right to the person reading them. New text reaches
+  translators without anyone copying strings by hand, and a missing translation
+  shows a readable fallback. A product with one language still formats dates and
+  money correctly, and keeps the cost of adding a second language low.
+default_scope: project
+legacy_id: 42-internationalization
+before_you_start:
+  - Ask which languages and regions are supported today, and which are planned in the next year.
+  - Ask whether any of them read right to left (Arabic, Hebrew, Persian, Urdu).
+  - Know how to start the app locally and how to switch its language.
+  - For a product with one language, most items here do not apply. I18N-005, I18N-006, I18N-008 and I18N-013 still do.
+origin: expanded

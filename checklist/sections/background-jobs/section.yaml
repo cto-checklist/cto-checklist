@@ -1,0 +1,15 @@
+slug: background-jobs
+title: Background Jobs
+prefix: JOBS
+summary: Queues, workers and scheduled tasks finish their work, survive being run twice, and tell someone when they stop.
+goal: >
+  Work that happens out of sight is as trustworthy as work a user is waiting
+  on. A job can crash, run twice or be killed by a deploy without corrupting
+  anything. A job that keeps failing lands somewhere a person looks. When a
+  worker or a nightly task stops, someone is told before a customer notices.
+default_scope: project
+before_you_start:
+  - List every queue, worker process and scheduled task, including crontabs, platform schedulers and scheduled CI workflows.
+  - Know how to start a worker locally with its queue and database.
+  - Ask which jobs move money, send messages to customers or write to outside systems. Check those first.
+origin: added

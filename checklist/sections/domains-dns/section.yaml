@@ -1,0 +1,17 @@
+slug: domains-dns
+title: Domains and DNS
+prefix: DNS
+summary: Whether you know every domain you own, who controls it, when it expires, and what its records point to.
+goal: >
+  The company has one list of every domain, with an owner and an expiry date.
+  No domain can lapse without several people hearing about it. The registrar
+  and DNS accounts are held by the company and protected like production.
+  Certificates renew by themselves, and no record points at something you no
+  longer control.
+default_scope: org
+legacy_id: 20-domain-email-infrastructure
+before_you_start:
+  - Ask for every root domain the company owns, including old brands, redirects and country variants.
+  - Find out which registrars and DNS providers are in use and who can log in.
+  - Get a read-only DNS API token or a zone file export for each domain.
+origin: expanded

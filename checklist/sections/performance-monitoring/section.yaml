@@ -1,0 +1,16 @@
+slug: performance-monitoring
+title: Performance Monitoring
+prefix: PERF
+summary: Response times by endpoint, memory over time, and the tools to find a leak before it takes the app down.
+goal: >
+  You can name your slowest endpoint without guessing, and see whether it is
+  getting worse. Memory is graphed over days, so a slow climb is visible and
+  sends an alert. When a leak does appear, you can capture what is in memory
+  safely, without giving the internet the same ability.
+default_scope: project
+legacy_id: 17-performance-monitoring
+before_you_start:
+  - Find out which tool collects metrics and traces, and get read access to it.
+  - Know how the app runs in production (containers, virtual machines or serverless), because memory checks depend on it.
+  - Be able to run the app locally in production mode.
+origin: rodric

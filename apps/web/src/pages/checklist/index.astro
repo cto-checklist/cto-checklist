@@ -1,0 +1,120 @@
+---
+import Base from "../../layouts/Base.astro";
+import ItemRow from "../../components/ItemRow.astro";
+import { counts, domains, index, itemsIn, sectionUrl } from "../../lib/catalog";
+---
+<Base title="The checklist" description={`All ${counts.items} checks of The Ultimate CTO Checklist, in ${counts.sections} areas. Search, filter and copy any check as a prompt for your coding agent.`}>
+  <div class="wrap page-head">
+    <p class="eyebrow">Version {index.catalog.version}</p>
+    <h1>The checklist</h1>
+    <p class="lede">{counts.items} checks in {counts.sections} areas. Open one to see how to verify it, what counts as a pass and how to fix it.</p>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="wrap">
+      <label class="search">
+        <span class="skip">Search the checklist</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="Search: backups, webhook, offboarding…" autocomplete="off" />
+      </label>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" data-filter="sev" data-value="critical" aria-pressed="false">Critical only</button>
+        <button type="button" data-filter="stage" data-value="foundation" aria-pressed="false">Foundation</button>
+        <button type="button" data-filter="auto" data-value="auto" aria-pressed="false">No human needed</button>
+      </div>
+      <span class="result-count" id="count" aria-live="polite">{counts.items} checks</span>
+    </div>
+  </div>
+
+  <div class="wrap browser">
+    <nav class="toc" aria-label="Areas">
+      {domains.map((d) => (
+        <Fragment>
+          <h4>{d.title}</h4>
+          <ul>
+            {d.sections.map((slug) => {
+              const sec = index.section(slug)!;
+              return <li><a href={`#${slug}`}>{sec.title}<span>{sec.items.length}</span></a></li>;
+            })}
+          </ul>
+        </Fragment>
+      ))}
+    </nav>
+    <div>
+      {domains.map((d) => (
+        <section class="domain-block" id={d.id} data-domain>
+          <h2>{d.title}</h2>
+          <p>{d.summary}</p>
+          {d.sections.map((slug) => {
+            const sec = index.section(slug)!;
+            return (
+              <section class="sec" id={slug} data-section>
+                <div class="sec-head">
+                  <h3><a href={sectionUrl(slug)}>{sec.title}</a></h3>
+                  <span>{sec.items.length} checks</span>
+                </div>
+                <ul class="rows">
+                  {itemsIn(slug).map((item) => <ItemRow item={item} />)}
+                </ul>
+              </section>
+            );
+          })}
+        </section>
+      ))}
+      <p class="empty" id="empty" hidden>No check matches. Try a shorter word.</p>
+    </div>
+  </div>
+
+  <script>
+    const input = document.querySelector<HTMLInputElement>("#q")!;
+    const count = document.querySelector<HTMLElement>("#count")!;
+    const empty = document.querySelector<HTMLElement>("#empty")!;
+    const rows = [...document.querySelectorAll<HTMLElement>("[data-item]")];
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const active: Record<string, string> = {};
+
+    function apply() {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const row of rows) {
+        const text = row.dataset.text!;
+        const ok =
+          words.every((w) => text.includes(w)) &&
+          Object.entries(active).every(([k, v]) => row.dataset[k] === v);
+        row.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const sec of document.querySelectorAll<HTMLElement>("[data-section], [data-domain]")) {
+        sec.hidden = !sec.querySelector("[data-item]:not([hidden])");
+      }
+      count.textContent = `${shown} check${shown === 1 ? "" : "s"}`;
+      empty.hidden = shown > 0;
+      const params = new URLSearchParams();
+      if (input.value) params.set("q", input.value);
+      for (const [k, v] of Object.entries(active)) params.set(k, v);
+      const qs = params.toString();
+      history.replaceState(null, "", qs ? `?${qs}${location.hash}` : location.pathname + location.hash);
+    }
+
+    for (const b of buttons) {
+      b.addEventListener("click", () => {
+        const k = b.dataset.filter!;
+        if (active[k] === b.dataset.value) delete active[k];
+        else active[k] = b.dataset.value!;
+        for (const x of buttons) x.setAttribute("aria-pressed", String(active[x.dataset.filter!] === x.dataset.value));
+        apply();
+      });
+    }
+    input.addEventListener("input", apply);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    });
+
+    const start = new URLSearchParams(location.search);
+    if (start.get("q")) input.value = start.get("q")!;
+    for (const b of buttons) {
+      if (start.get(b.dataset.filter!) === b.dataset.value) { active[b.dataset.filter!] = b.dataset.value!; b.setAttribute("aria-pressed", "true"); }
+    }
+    if (input.value || Object.keys(active).length) apply();
+  </script>
+</Base>

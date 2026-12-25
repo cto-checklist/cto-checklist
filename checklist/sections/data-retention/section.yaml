@@ -1,0 +1,16 @@
+slug: data-retention
+title: Data Retention
+prefix: RET
+summary: What happens to data after someone deletes it, from hiding it, to reviewing it, to removing it for good.
+goal: >
+  Critical data is never destroyed by a normal delete. It is hidden from
+  every query and can be brought back. Someone looks at old deleted data on a
+  schedule, removes what is no longer needed, and keeps what the law says to
+  keep.
+default_scope: [org, project]
+legacy_id: 24-data-retention
+before_you_start:
+  - Agree on the list of critical tables with someone who knows the business.
+  - Know the ORM or database layer in use.
+  - Know who answers legal and compliance questions.
+origin: rodric

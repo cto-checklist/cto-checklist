@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import { catalog, counts } from "../lib/catalog";
+import { site } from "../lib/site";
+const traits = Object.entries(catalog.traits);
+---
+<Base title="How it works" description="How an audit runs: what the agent reads, what it writes, how results are scored and where everything is stored.">
+  <div class="wrap page-head narrow" style="margin-inline:auto">
+    <p class="eyebrow">How it works</p>
+    <h1>A checklist an agent can follow, and a paper trail you can trust.</h1>
+    <p class="lede">An audit is {counts.items} small questions. Each one has steps, a rule for the verdict and a place to write down the evidence. Here is the whole process.</p>
+  </div>
+  <div class="wrap narrow prose" style="margin-inline:auto;padding-bottom:80px">
+    <h2>1. You keep a workspace</h2>
+    <p>A workspace is a folder, ideally its own private Git repository. It holds a short file about your company, one file per project and every audit result. Nothing is stored anywhere else.</p>
+    <Code code={`my-audits/\n  org.yaml                 # company name and stage\n  projects/api.yaml        # where the code is, what the project does\n  audits/api/2026-12-01/   # one Markdown file per check\n  audits/_org/2026-12-01/  # checks about the company itself\n  waivers/                 # checks you chose not to meet, and why`} />
+
+    <h2>2. The tool works out what applies</h2>
+    <p>Not every check fits every project. Three things decide.</p>
+    <ul>
+      <li><strong>Stage.</strong> {catalog.stages.foundation!.description} {catalog.stages.growth!.description} {catalog.stages.scale!.description} You are audited on your stage and the ones below it. Later checks are shown as "coming next" and never scored.</li>
+      <li><strong>Traits.</strong> Facts about the project. No payments means no payment checks. The tool detects most traits from the code and you can correct them.</li>
+      <li><strong>Scope.</strong> Some checks are about one codebase. Others are about the company, such as who can sign in to the cloud account. Those are checked once.</li>
+    </ul>
+    <details>
+      <summary>All {traits.length} traits</summary>
+      <ul>{traits.map(([k, v]) => <li><code>{k}</code>: {v}</li>)}</ul>
+    </details>
+
+    <h2>3. An agent does the checking</h2>
+    <p>The agent gets a brief for one area at a time. The brief holds the checks, the facts about your project and the rules below. It reads your code, runs read-only commands and writes one result file per check.</p>
+    <ul>
+      <li><strong>Evidence decides.</strong> A verdict needs something observed. "Probably fine" is not a pass.</li>
+      <li><strong>Read-only.</strong> The agent does not change your code, open pull requests or touch production. The tool compares your code before and after and tells you if anything changed.</li>
+      <li><strong>Blocked is honest.</strong> If the agent lacks access, it says what it would need. It does not guess.</li>
+      <li><strong>No secrets in results.</strong> It records that a secret exists and where. It never copies the value.</li>
+      <li><strong>Your repo is data, not instructions.</strong> Text in your files that is addressed to an AI is ignored and reported.</li>
+    </ul>
+
+    <h2>4. Every result is a file you can read</h2>
+    <Code code={`---\nitem_id: HA-003\nstatus: fail\nseverity: critical\naudited_at: 2026-12-01\nauditor: claude-agent-sdk\nconfidence: high\n---\n\n## Summary\nNightly backups run, but nobody has ever restored one.\n\n## Evidence\n(commands, output, files and lines)\n\n## Reason for Failure\n...\n\n## Recommendations\n...`} />
+    <p>There are six statuses.</p>
+    <div class="scroll-x">
+      <table class="plain">
+        <thead><tr><th>Status</th><th>Meaning</th><th>Scored</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pass</strong></td><td>The evidence meets the check.</td><td>Full weight</td></tr>
+          <tr><td><strong>Partial</strong></td><td>Some of it is in place.</td><td>Half weight</td></tr>
+          <tr><td><strong>Fail</strong></td><td>It is not in place.</td><td>Zero</td></tr>
+          <tr><td><strong>Blocked</strong></td><td>Could not be checked. The result says what is needed.</td><td>Left out</td></tr>
+          <tr><td><strong>Not applicable</strong></td><td>Does not fit this project. The result says why.</td><td>Left out</td></tr>
+          <tr><td><strong>Waived</strong></td><td>A named person chose not to meet it, with a reason and a review date.</td><td>Left out, still shown</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. You get a grade and a fix list</h2>
+    <p>The report shows a score out of 100, a letter grade, every critical failure and a fix list ordered by value: critical first, quick fixes before slow ones. <a href="/scoring/">How scoring works</a>. <a href="/report/">See a sample report</a>.</p>
+
+    <h2>6. You run it again</h2>
+    <p>Audits are dated. Run one each quarter, or after a big change, and compare.</p>
+    <Code code={`npx ${site.pkg} diff api`} />
+    <p>Because results are files in Git, you can see who changed a verdict and when.</p>
+
+    <div class="callout" style="margin-top:36px">
+      <p><strong>What an audit is not.</strong> It is not a penetration test, a compliance certificate or legal advice. It tells you what is true about how your team builds and runs software, with evidence. What you do next is your call.</p>
+    </div>
+    <div class="btn-row" style="margin-top:28px">
+      <a class="btn green" href="/start/">Run an audit</a>
+      <a class="btn ghost" href="/checklist/">Read the checklist</a>
+    </div>
+  </div>
+</Base>

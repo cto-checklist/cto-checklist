@@ -1,0 +1,18 @@
+slug: development-workflow
+title: Development Workflow
+prefix: FLOW
+summary: How a change moves from a feature branch, through review and a dev environment, to staging and production, with its history intact.
+goal: >
+  Every change starts on a feature branch and becomes a clear pull request.
+  An AI agent and a person review it. It is tested on a dev environment
+  before it merges. It merges with a regular merge commit, so the git history
+  still tells you what changed and why. Everyone on the team can describe the
+  path to production, and it is written down.
+default_scope: project
+legacy_id: 09-development-workflow
+before_you_start:
+  - Finish GIT-005 and GIT-007 first. This section builds on the branch settings and the commit history.
+  - Sign in to the `gh` CLI with access to the repo, and set `$OWNER` and `$REPO`.
+  - Use a full clone. A shallow one hides the merge history.
+  - Have someone from the team available to say how work really flows.
+origin: rodric

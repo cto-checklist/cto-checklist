@@ -1,0 +1,16 @@
+slug: high-availability-backups
+title: High Availability and Backups
+prefix: HA
+summary: Whether production survives losing a machine, a region or a whole provider, and whether you can get the data back.
+goal: >
+  A database node can die without waking anyone up. If a region goes dark,
+  traffic moves somewhere else. Backups run every day, a copy lives with a
+  different provider, and the database can be restored to any minute of the
+  last week or more. Someone has done a restore and knows how long it takes.
+default_scope: [org, project]
+legacy_id: 26-high-availability-backups
+before_you_start:
+  - Know which service hosts the production database and the app servers.
+  - Have read-only access to the cloud account, or someone who can run commands for you.
+  - Ask how much an hour of downtime costs. It decides how serious the high availability items are.
+origin: rodric

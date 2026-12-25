@@ -1,0 +1,15 @@
+slug: supply-chain
+title: Supply Chain
+prefix: SUPPLY
+summary: The code you did not write, and the pipeline that builds it, cannot quietly change or run with more power than it needs.
+goal: >
+  A build uses the exact packages, actions and base images you reviewed. A
+  hijacked release does not reach you in its first hours, and if it does it
+  finds few credentials to steal. When the next compromised package is
+  announced, you can say within minutes whether you ship it.
+default_scope: project
+before_you_start:
+  - Have the repository and read access to its CI settings. Some GitHub security settings are visible only to repository admins.
+  - Use a clean, throwaway environment with no real credentials when a step installs dependencies.
+  - Know whether the project publishes packages or container images.
+origin: added

@@ -1,0 +1,17 @@
+slug: accessibility
+title: Accessibility
+prefix: A11Y
+summary: Whether people who use a keyboard, a screen reader, zoom or high contrast can finish the same tasks as everyone else.
+goal: >
+  The product has a written accessibility target and every critical flow meets
+  it. CI blocks the mistakes a machine can find. People test the rest with a
+  keyboard and a screen reader. Known gaps sit in a tracker with an owner and
+  a date, so a complaint or a customer questionnaire never comes as a surprise.
+default_scope: project
+legacy_id: 41-accessibility
+before_you_start:
+  - Know how to start the app locally, or have a staging URL and a test account.
+  - List the critical flows, such as sign up, sign in, checkout and the main task of the product.
+  - Ask whether a law, a contract or a public sector customer requires a specific standard.
+  - Have Node available. Several items run short Playwright scripts from a scratch folder outside the repo.
+origin: expanded

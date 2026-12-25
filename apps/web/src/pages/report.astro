@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { SAMPLE, sampleAudit } from "../lib/sample";
+const { scorecard: s } = sampleAudit();
+---
+<Base title="Sample report" description="A sample audit report from The Ultimate CTO Checklist: grade, critical failures, a fix list and the evidence behind every verdict.">
+  <div class="wrap page-head">
+    <p class="eyebrow">Sample report</p>
+    <h1>This is what you get.</h1>
+    <p class="lede">One HTML file. No scripts, no tracking. Send it to your board or keep it in the repo. The company and its results are made up. Four findings have full evidence written out, to show what a real one reads like: {["HA-003", "RATE-004", "SECRET-004", "HEALTH-001"].join(", ")}.</p>
+    <dl class="kv" style="margin-top:26px">
+      <div><dt>Grade</dt><dd>{s.grade}</dd></div>
+      <div><dt>Score</dt><dd>{s.score}</dd></div>
+      <div><dt>Checks</dt><dd>{s.totals.total}</dd></div>
+      <div><dt>Critical failures</dt><dd>{s.critical_failures.length}</dd></div>
+    </dl>
+    <p style="margin-top:18px">The score is {s.score} but the grade is {s.grade}. {s.grade_note} <a href="/scoring/">Why it works that way</a>.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:80px">
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>audits/{SAMPLE.target}/{SAMPLE.date}/report.html</span></div>
+      <iframe src="/sample-report.html" title="Sample audit report" loading="lazy"></iframe>
+    </div>
+    <p style="margin-top:16px"><a href="/sample-report.html"><strong>Open the report on its own page →</strong></a></p>
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+slug: rollback-recovery
+title: Rollback and Recovery
+prefix: RR
+summary: A bad release can be undone in two minutes, and the whole system can be rebuilt from backups by more than one person.
+goal: >
+  When a release goes wrong, anyone on the team can put the last good version
+  back in under two minutes, and the database still works with it. When the
+  servers or the database are gone, there are written steps to rebuild
+  everything, and someone has followed them recently. The business has agreed
+  how long it can be down and how much data it can lose.
+default_scope: project
+legacy_id: 34-rollback-recovery
+before_you_start:
+  - Know the deployment platform, the migration tool and where backups are stored.
+  - Get read access to deployment history and to the backup settings.
+  - Run every rollback and restore on staging or a scratch environment. Never on production.
+origin: expanded

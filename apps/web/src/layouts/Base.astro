@@ -1,0 +1,126 @@
+---
+import "@fontsource-variable/fraunces";
+import "../styles/site.css";
+import { site } from "../lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  noindex?: boolean;
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.short}` : `${site.name}: an engineering audit your coding agent can run`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const here = Astro.url.pathname;
+const nav = [
+  { href: "/checklist/", label: "Checklist" },
+  { href: "/how-it-works/", label: "How it works" },
+  { href: "/report/", label: "Sample report" },
+  { href: "/service/", label: "Audit service" },
+];
+const current = (href: string) => (here.startsWith(href) ? "page" : undefined);
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#faf8f4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="For language models" />
+    <script is:inline>document.documentElement.classList.remove("no-js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label={`${site.name}, home`}>
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0c4a2c" />
+            <path d="M9 16.5l4.6 4.6L23 11.6" fill="none" stroke="#faf8f4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          CTO Checklist
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+          <a class="btn small green" href="/start/">Run an audit</a>
+        </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main, mobile">
+            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a href="/start/">Run an audit</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="logo" href="/">CTO Checklist</a>
+            <p style="margin-top:12px;max-width:34ch">An engineering audit your coding agent can run. Written by {site.author}.</p>
+          </div>
+          <div>
+            <h4>Checklist</h4>
+            <ul>
+              <li><a href="/checklist/">All checks</a></li>
+              <li><a href="/how-it-works/">How it works</a></li>
+              <li><a href="/report/">Sample report</a></li>
+              <li><a href="/scoring/">How scoring works</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Use it</h4>
+            <ul>
+              <li><a href="/start/">Run an audit</a></li>
+              <li><a href="/service/">Audit service</a></li>
+              <li><a href="/service/#cloud">Cloud</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>For machines</h4>
+            <ul>
+              <li><a href="/llms.txt">llms.txt</a></li>
+              <li><a href="/checklist.json">checklist.json</a></li>
+              <li><a href={site.repoUrl}>Source</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="fine">The checklist text is free to use under CC BY 4.0. The tools are MIT licensed. An audit is evidence, not a guarantee. It does not replace a security test. Nothing here is legal advice: where a check mentions a law or a standard, ask your lawyer what applies to you.</p>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-copy]");
+        if (!button) return;
+        const source = button.dataset.copy!;
+        const el = source === "prev" ? button.parentElement?.querySelector("pre") : document.querySelector(source);
+        const text = el instanceof HTMLTextAreaElement ? el.value : el?.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text.trim());
+          const label = button.textContent;
+          button.textContent = "Copied";
+          setTimeout(() => (button.textContent = label), 1600);
+        } catch {
+          button.textContent = "Press Ctrl+C";
+        }
+      });
+    </script>
+  </body>
+</html>

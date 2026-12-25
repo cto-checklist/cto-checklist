@@ -1,0 +1,23 @@
+name: Test Checklist
+version: 9.9.9
+license: CC-BY-4.0
+homepage: https://example.com
+severities:
+  critical: { label: Critical, weight: 5, description: c }
+  recommended: { label: Recommended, weight: 2, description: r }
+  optional: { label: Optional, weight: 1, description: o }
+stages:
+  foundation: { label: Foundation, order: 1, description: f }
+  growth: { label: Growth, order: 2, description: g }
+  scale: { label: Scale, order: 3, description: s }
+scopes: { org: Org, project: Project }
+traits: { database: Has a database, payments: Takes money }
+domains:
+  - id: one
+    title: Domain One
+    summary: First domain.
+    sections: [alpha]
+  - id: two
+    title: Domain Two
+    summary: Second domain.
+    sections: [secrets]

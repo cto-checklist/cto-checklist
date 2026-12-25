@@ -1,0 +1,19 @@
+slug: gdpr-privacy-compliance
+title: GDPR and Privacy Compliance
+prefix: GDPR
+summary: Whether people can delete, export and control their personal data, and whether you can prove it when someone asks.
+goal: >
+  A person can delete their account, get a copy of their data and change
+  their mind about tracking without a fight. Deletion reaches every system
+  that holds a copy, including the vendors. You know what personal data you
+  hold, where it goes and why, and you can show a regulator the records the
+  same day they ask.
+default_scope: [org, project]
+legacy_id: 37-gdpr-privacy-compliance
+before_you_start:
+  - Find out which countries the users are in. Items that rest on EU or UK law only apply when there are users in the EU, EEA or UK.
+  - List the personal data the app stores, starting from the database schema.
+  - Collect the existing paperwork (privacy policy, data map, processing records, vendor agreements).
+  - Get a test account you are allowed to delete, in a local or staging environment.
+  - This section checks engineering practice. It does not replace a lawyer.
+origin: expanded
