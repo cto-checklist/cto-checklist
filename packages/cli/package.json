@@ -5,24 +5,24 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "cto-checklist": "./dist/bin.js"
+    "cto-checklist": "dist/bin.js"
   },
   "files": [
     "dist",
     "skills"
   ],
   "scripts": {
-    "build": "tsup && tsx ../core/scripts/build-catalog.ts dist/catalog.json && rm -rf skills && cp -R ../../skills skills",
+    "build": "tsup && tsx ../core/scripts/build-catalog.ts dist/catalog.json && rm -rf skills && cp -R ../../skills skills && cp ../../README.md ../../LICENSE .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "@anthropic-ai/claude-agent-sdk": "^0.3.340",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "commander": "^15.1.0",
     "picocolors": "^1.1.1",
     "yaml": "^2.9.1",
     "zod": "^4.6.7",
-    "marked": "^18.4.4"
+    "marked": "^18.4.1"
   },
   "devDependencies": {
     "@cto-checklist/core": "workspace:*",
@@ -32,7 +32,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/cto-checklist/cto-checklist.git",
+    "url": "git+https://github.com/cto-checklist/cto-checklist.git",
     "directory": "packages/cli"
   },
   "homepage": "https://www.cto-checklist.com",
