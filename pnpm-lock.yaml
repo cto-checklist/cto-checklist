@@ -102,6 +102,12 @@ importers:
         specifier: ^5.9.0
         version: 5.9.3
 
+  packages/cto-checklist:
+    dependencies:
+      '@cto-checklist/cli':
+        specifier: workspace:2.0.1
+        version: link:../cli
+
 packages:
 
   '@anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.358':

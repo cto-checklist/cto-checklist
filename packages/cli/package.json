@@ -1,6 +1,6 @@
 {
-  "name": "cto-checklist",
-  "version": "2.0.0",
+  "name": "@cto-checklist/cli",
+  "version": "2.0.1",
   "description": "Audit any codebase against The Ultimate CTO Checklist, with the coding agent you already use.",
   "license": "MIT",
   "type": "module",
@@ -48,5 +48,12 @@
   ],
   "engines": {
     "node": ">=22"
+  },
+  "exports": {
+    "./bin": "./dist/bin.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

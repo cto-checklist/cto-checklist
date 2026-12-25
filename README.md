@@ -34,6 +34,7 @@ Other ways in:
 | `checklist/` | The standard. One Markdown file per check, grouped into sections. CC BY 4.0. |
 | `packages/core/` | The checklist as data: schema, loader, applicability, scoring, reports. |
 | `packages/cli/` | The `cto-checklist` command, the audit runner and the MCP server. |
+| `packages/cto-checklist/` | The short npm name. It only starts `@cto-checklist/cli`. |
 | `skills/` | Agent Skills that work in any harness. |
 | `apps/web/` | The website: every check as a page, a sample report, the docs. |
 | `docs/AUTHORING.md` | How to write or change a check. |

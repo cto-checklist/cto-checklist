@@ -1,0 +1,38 @@
+{
+  "name": "cto-checklist",
+  "version": "2.0.1",
+  "description": "Audit any codebase against The Ultimate CTO Checklist, with the coding agent you already use. Short name for @cto-checklist/cli.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cto-checklist": "bin.js"
+  },
+  "files": [
+    "bin.js"
+  ],
+  "scripts": {
+    "build": "cp ../../LICENSE ."
+  },
+  "dependencies": {
+    "@cto-checklist/cli": "workspace:2.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cto-checklist/cto-checklist.git",
+    "directory": "packages/cto-checklist"
+  },
+  "homepage": "https://www.cto-checklist.com",
+  "keywords": [
+    "audit",
+    "cto",
+    "checklist",
+    "claude",
+    "agent",
+    "mcp",
+    "security",
+    "due-diligence"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

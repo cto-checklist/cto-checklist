@@ -11,7 +11,7 @@ const program = new Command();
 program
   .name("cto-checklist")
   .description("Audit any codebase against The Ultimate CTO Checklist, with the coding agent you already use.")
-  .version("2.0.0")
+  .version("2.0.1")
   .showHelpAfterError("(run with --help for usage)");
 
 registerWorkspace(program);
